@@ -1,0 +1,93 @@
+## Introducere
+
+_Documentul acesta descrie pașii de instalare a Dexonline pe un sistem OS X, folosind [MAMP](https://www.mamp.info/en/) (Mac, Apache, MySQL, PHP), adaptate de pe [wiki-ul Dexonline](http://wiki.dexonline.ro/wiki/Instruc%C8%9Biuni_de_instalare)._
+
+_Pașii presupun că repository-ul `dexonline` va fi descărcat în propriul său folder în `~/projects/`, dar merge la fel de bine cu orice alt folder pe care îl folosiți pentru dezvoltare în mod uzual._
+
+## Instalare și configurare MAMP
+
+[Descărcați MAMP](https://www.mamp.info/en/downloads/) și instalați-l. Urmează cîțiva pași de configurare:
+
+### Preferințe
+
+În MAMP, sub _Preferences_:
+
+* __Ports:__ vom pune _Apache Port = 80_ și MySQL Port = 3306_ (există un buton care face asta)
+* __Web Server:__ alegem Apache și stabilim __Document Root__ în `~/projects/`
+
+### MySQL din linia de comandă
+
+Instalarea MAMP nu aduce comanda `mysql` în terminal, dar [putem rezolva asta ușor](http://www.metaltoad.com/blog/getting-command-line-access-php-and-mysql-running-mamp-osx):
+
+1. Adăugăm o linie în `~/.bash_profile`:
+    ```bash
+    alias mysql=/Applications/MAMP/Library/bin/mysql
+    ```
+2. Creăm un symlink pentru socketul de MySQL din linia de comandă:
+    ```bash
+    sudo ln -s /Applications/MAMP/tmp/mysql/mysql.sock /tmp/mysql.sock
+    ```
+
+__Notă:__ MySQL-ul din MAMP vine cu un user default `user=root` și `password=root`, pe care îl vom folosi în pașii următori.
+
+## Instalarea bazei de date Dexonline
+
+Baza de date Dexonline trăiește la adresa: [https://dexonline.ro/static/download/dex-database.sql.gz](https://dexonline.ro/static/download/dex-database.sql.gz). O putem descărca din linia de comandă cu `wget`:
+
+```bash
+wget -O /tmp/dex-database.sql.gz https://dexonline.ro/static/download/dex-database.sql.gz
+```
+
+Ca să o importăm în MySQL, în primul rînd creăm baza de date `DEX`:
+
+```bash
+mysql -uroot -proot e "create database DEX character set utf8"
+```
+
+După care, importăm Dexonline în baza de date nou creată:
+
+```bash
+gzcat /tmp/dex-database.sql.gz | mysql -uroot -proot DEX
+```
+
+### Instalarea codului Dexonline
+
+```bash
+cd ~/projects
+git clone https://github.com/dexonline/dexonline 
+cd dexonline
+```
+
+#### După instalare
+
+În folderul `dexonline`, rulăm comanda:
+
+```bash
+tools/setup.sh
+```
+
+Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va genera un fișier de configurare `dex.conf` pe baza modelului `dex.conf.sample`.
+
+Două lucruri avem de modificat în `dex.conf`:
+
+1. Punem `database = mysql://root:root@127.0.0.1/DEX`
+2. `developmentMode = 1` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
+
+#### Migrarea bazei de date
+
+Uneori schema bazei de date trebuie modificată, iar toate modificările asupra schemei sunt capturate în patch-uri în folderul `patches`. În situația rară în care baza de date descărcată nu mai corespunde cu cea așteptată de cod, e necesar să rulăm:
+
+```bash
+php tools/migrate.php
+```
+
+Acest mic tool va verifica versiunea bazei de date și va aplica patch-urile necesare, în ordine. 
+
+### Accesarea versiunii locale de Dexonline
+
+Dexonline trăiește la adresa [http://localhost/dexonline/wwwbase/](http://localhost/dexonline/wwwbase/). Succes!
+
+
+## În încheiere
+
+E posibil ca unii pași să nu fie suficient de clari, sau poate am omis ceva. Orice contribuție la instrucțiunile acestea este binevenită!
