@@ -8,7 +8,18 @@ _This documentation is by no means complete. Nor do we promise to keep it up to 
 
 Source: [Source.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Source.php)
 
-A _Source_ is essentially a dictionary from which we import definitions. It has attributes like __name__, __author__, __publisher__ and __year__. 
+A _Source_ is essentially a dictionary from which we import definitions.
+
+Column | Description
+------ | -----------
+__id__ | Unique numeric ID
+__shortName__ | The short name of the source (as displayed under definitions)
+__urlName__ | The [URL slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug) for the source
+__name__ | The full, official title of the source
+__author__ | The name of the source's author(s)
+__publisher__ | The publishing house
+__year__ | The publication year(s)
+__canContribute__, __canModerate__, __canDistribute__ | Flags that dictate the permissions on the source in regards to contributing to it, moderating it, and [distribution](https://dexonline.ro/licenta).
 
 ## The `Definition` table
 
