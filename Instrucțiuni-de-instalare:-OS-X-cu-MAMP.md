@@ -45,16 +45,16 @@ O putem descărca din linia de comandă cu `wget`:
 wget -O /tmp/dex-database.sql.gz https://dexonline.ro/static/download/dex-database.sql.gz
 ```
 
-Ca să o importăm în MySQL, în primul rînd creăm baza de date `DEX`:
+Ca să o importăm în MySQL, în primul rînd creăm baza de date `dexonline`:
 
 ```bash
-mysql -uroot -proot e "create database DEX character set utf8"
+mysql -uroot -proot e "create database dexonline character set utf8"
 ```
 
 După care, importăm Dexonline în baza de date nou creată:
 
 ```bash
-gzcat /tmp/dex-database.sql.gz | mysql -uroot -proot DEX
+gzcat /tmp/dex-database.sql.gz | mysql -uroot -proot dexonline
 ```
 
 ### Instalarea codului Dexonline
@@ -77,7 +77,7 @@ Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va 
 
 Două lucruri avem de modificat în `dex.conf`:
 
-1. Punem `database = mysql://root:root@127.0.0.1/DEX`
+1. Punem `database = mysql://root:root@127.0.0.1/dexonline`
 2. `developmentMode = 1` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
 
 #### Migrarea bazei de date
