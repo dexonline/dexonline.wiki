@@ -28,8 +28,8 @@ Source: [Definition.php](https://github.com/dexonline/dexonline/blob/master/phpl
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
-__userId__ | Matches __User.id__
-__sourceId__ | Matches __Source.id__
+__userId__ | Matches [`User.id`](#the-user-table)
+__sourceId__ | Matches [`Source.id`](#the-source-table)
 __lexicon__ | A bit of text extracted from the beginning of the definition. This is usually, though not always, equal to the term being defined. It is not used for searching, but only for sorting definitions.
 __internalRep__ | The actual text
 __htmlRep__ | HTML-formatted text, ready for printing in a browser
@@ -89,9 +89,9 @@ This stores all the inflected forms for all the lexemes. All these forms are gen
 Column | Description
 ------ | -----------
 __form__ | The form, including an (') for the accent
-__formNoAccent__, __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for `Lexem.formNoAccent` and `Lexem.formUtf8General`.
-__lexemId__ | Matches `Lexem.id`
-__inflectionId__ | Matches `Inflection.id`
+__formNoAccent__, __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexem.formNoAccent`](#the-lexem-table) and [`Lexem.formUtf8General`](#the-lexem-table).
+__lexemId__ | Matches [`Lexem.id`](#the-lexem-table)
+__inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
 __recommended__ | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
 
@@ -118,7 +118,7 @@ __canonical__ | Some model types have "dependants". For example A (adjective) ge
 
 ## The `Model` table
 
-Source: [Model.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Model.php)
+Source: [FlexModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/FlexModel.php)
 
 This is the core of the inflection generator. The way we generate the inflected forms of each word is to group words into models. All the words having the same model are declensed the same way (in terms of letter transformations). Some models have thousands of words, while some models only have one word (these are basically exceptions). For every model we chose an exponent word and we enumerated its inflected forms explicitly. Then we extracted a set of "transformations" that transform the base form in each inflected form. To generate the paradigm of another lexem with the same model, we apply the same transforms.
 
@@ -149,13 +149,13 @@ For every model, this table lists the acceptable inflections and the way to gene
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID
-__modelId__ | Matches `Model.id`
-__inflectionId__ | Matches Inflection.id
-__variant__ | 0-based counter where multiple variants are allowed for the same `inflectionId`. Matches `InflectedForm.variant`.
+__modelId__ | Matches [`Model.id`](#the-model-table)
+__inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
+__variant__ | 0-based counter where multiple variants are allowed for the same `inflectionId`. Matches [`InflectedForm.variant`](#the-inflectedform-table).
 __applOrder__ | When multiple letter transformations are necessary to obtain the inflected form from the base form, the order in which we apply the transforms is important, hence this field (0-based).
 __isLoc__ | Whether this (modelId, inflectionId, variant) is accepted in LOC. Only meaningful for rows where `applOrder = 0`;
 __recommended__ | true if the resulting inflected form is still in use in current speech.
-__transformId__ | Matches `Transform.id`.
+__transformId__ | Matches [`Transform.id`](#the-transform-table).
 __accentShift__ | Indicates where the accent falls in the inflected form: <br> 100 - Unknown accent shift. We don't know where the accent falls, because when we initially enumerated the paradigm for this model, either the base form or the inflected form did not include an accent. <br> 101 - No accent shift. The accent falls in the exact same place as it did in the base form. This indicates that the base form and the inflected form are identical up to, and including, the accented vowel. <br> other numbers - The accent falls on this vowel, counting from the right, 1-based.
 __vowel__ | Sometimes, due to morphological phenomena, the vowel at the position indicated by `accentShift` is not the correct vowel to bear accent. So in the model's exponent, the accented vowel may be the 3rd from the right, but in other lexemes of the same model, the accented vowel could be the 4th or 2nd from the right, due mainly to diphthongs. If the vowel at position `accentShift` differs from vowel, look one letter to the left or right for vowel and put the accent on it.
 
@@ -258,8 +258,8 @@ Stores information about uploaded OCR batches.
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
-__sourceId__ | Source of the OCR data. Matches Source.id.
-__userId__ | Person uploading the data. Matches User.id.
+__sourceId__ | Source of the OCR data. Matches [`Source.id`](#the-source-table).
+__userId__ | Person uploading the data. Matches [`User.id`](#the-user-table).
 __fileName__, __fileSize__ | Information about the original file.
 __status__ | Initially started, then updated to done if the upload completes normally.
 __startedAt__ | Date/time at the beginning of the upload
@@ -274,9 +274,9 @@ Stores definitions extracted from uploaded OCR batches.
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
-__lotId__ | OCR lot containing this record. Matches OCRLot.id.
-__sourceId__ | Source of the OCR data (duplicates OCRLot.sourceId).
-__userId__ | Person uploading the data (duplicates OCRLot.userId).
+__lotId__ | OCR lot containing this record. Matches [`OCRLot.id`](#the-ocrlot-table).
+__sourceId__ | Source of the OCR data (duplicates [`OCRLot.sourceId`](#the-ocrlot-table)).
+__userId__ | Person uploading the data (duplicates [`OCRLot.userId`](#the-ocrlot-table)).
 __ocrText__ | Definition text.
 __status__ | Initially raw, updated to published when an editor picks it up.
 __editorId__ | Editor user, either scheduled (when this field is preassigned) or occasional (when this field is NULL initially).
@@ -322,3 +322,4 @@ Tags are little bits of information like `regional`, `ironic` or `obscene`. Tags
 Column | Description
 ------ | -----------
 __parentId__ | ID of the parent tag. Tags are hierarchical.
+
