@@ -82,13 +82,16 @@ Două lucruri avem de modificat în `dex.conf`:
 
 #### Migrarea bazei de date
 
-Uneori schema bazei de date trebuie modificată, iar toate modificările asupra schemei sunt capturate în patch-uri în folderul `patches`. În situația rară în care baza de date descărcată nu mai corespunde cu cea așteptată de cod, e necesar să rulăm:
+Uneori schema bazei de date trebuie modificată, iar toate modificările asupra schemei sunt capturate în patch-uri în folder-ul `patches`. Aceste patch-uri sunt fie scripturi PHP, fie MySQL. În situația rară în care baza de date descărcată nu mai corespunde cu cea așteptată de cod, e necesar să rulăm:
 
 ```bash
+export PATH=/Applications/MAMP/Library/bin/:$PATH
 php tools/migrate.php
 ```
 
 Acest mic tool va verifica versiunea bazei de date și va aplica patch-urile necesare, în ordine. 
+
+(Prima linie, cea cu `export PATH` este strict specifică MAMP-ului, care nu instalează comanda `mysql` în linia de comandă, lucru care este necesar pentru rularea patch-urilor)
 
 ### Accesarea versiunii locale de Dexonline
 
