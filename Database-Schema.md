@@ -1,6 +1,6 @@
 _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu traducerea, vă rugăm să ne contactați._
 
-_This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected._
+__Note:__ This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected.
 
 # Database Schema
 
@@ -19,33 +19,41 @@ __name__ | The full, official title of the source
 __author__ | The name of the source's author(s)
 __publisher__ | The publishing house
 __year__ | The publication year(s)
-__canContribute__, __canModerate__, __canDistribute__ | Flags that dictate the permissions on the source in regards to contributing to it, moderating it, and [distribution](https://dexonline.ro/licenta).
+__canContribute__ <br> __canModerate__ <br> __canDistribute__ | Flags that dictate the permissions on the source in regards to contributing to it, moderating it, and [distribution](https://dexonline.ro/licenta).
 
 ## The `Definition` table
 
 Source: [Definition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Definition.php)
+
+Any [`Definition`](#the-definition-table) belongs to a single [`Source`](#the-source-table).
 
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
 __userId__ | Matches [`User.id`](#the-user-table)
 __sourceId__ | Matches [`Source.id`](#the-source-table)
-__lexicon__ | A bit of text extracted from the beginning of the definition. This is usually, though not always, equal to the term being defined. It is not used for searching, but only for sorting definitions.
+__lexicon__ | A bit of text extracted from the beginning of the definition. This is usually, though not always, equal to the term being defined. It is _not_ used for searching, but only for sorting definitions.
 __internalRep__ | The actual text
 __htmlRep__ | HTML-formatted text, ready for printing in a browser
-status | 0 = active, 1 = temporary (not yet reviewed), 2 = deleted, 3 = hidden to non-admins
+__status__ | 0 = active <br> 1 = temporary (not yet reviewed) <br> 2 = deleted <br> 3 = hidden to non-admins
 
 ## The `Entry` table
 
 Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Entry.php)
 
-An _Entry_ is a unit of meaning. It is a container for one or more lexemes having identical meanings. Each lexeme belongs to _exactly one entry_.
+An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexem`](#the-lexem-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
+
+## The `EntryDefinition` table
+
+Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
+
+This table links [`Entry`](#the-entry-table) to [`Definition`](#the-definition-table) in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
 
 ## The `Lexem` table
 
-Source: [Lexem.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Lexem.php)
-
 _(Misspelling of "lexeme")_
+
+Source: [Lexem.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Lexem.php)
 
 A _Lexeme_ is essentially a word. Homonyms get separate lexemes each.
 
@@ -53,22 +61,17 @@ Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
 __form__ | Base form of the word, including an (') for the accent. This makes it impractical for searches.
-__formNoAccent__, __formUtf8General__ | These two have equal values, obtained from form by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
+__formNoAccent__ <br> __formUtf8General__ | These two have equal values, obtained from form by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
 __reverse__ | the reverse of _formNoAccent_. Only used in certain admin tools where we need suffix matching.
 __description__ | Generally used to distinguish among homonyms.
 __comment__ | Admins can add comments. All lexemes with non-empty comments are reported on the admin page and should be reviewed and fixed.
 __noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexems for which form does not include an accent.
 __consistentAccent__ | _True_ if the combination of form and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
-__modelType__, __modelNumber__ | The declension model for this lexem
+__modelType__ <br> __modelNumber__ | The declension model for this lexem
 __restriction__ | A set of case-sensitive letters indicating that this lexem only generates a subset of the allowed word forms for the lexem's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
 __displayOrder__ | order of preference for these models. Does not imply "right" or "wrong" in the linguistic sense. It is simply used so that a lexem's models can be displayed consistently in the same order every time.
 __isLoc__ | You can probably ignore this. Indicates whether the lexem is included in LOC, the Official Word List accepted by the Romanian Scrabble Federation for all its competitions. A few moderators can modify this list.
-
-## The `EntryDefinition` table
-
-Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
-
-This links entries to definitions in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
+__entryId__ | Matches [`Entry.id`](#the-entry-table)
 
 ## The `Inflection` table
 
@@ -89,7 +92,7 @@ This stores all the inflected forms for all the lexemes. All these forms are gen
 Column | Description
 ------ | -----------
 __form__ | The form, including an (') for the accent
-__formNoAccent__, __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexem.formNoAccent`](#the-lexem-table) and [`Lexem.formUtf8General`](#the-lexem-table).
+__formNoAccent__ <br> __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexem.formNoAccent`](#the-lexem-table) and [`Lexem.formUtf8General`](#the-lexem-table).
 __lexemId__ | Matches [`Lexem.id`](#the-lexem-table)
 __inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
@@ -260,7 +263,7 @@ Column | Description
 __id__ | Unique numeric ID.
 __sourceId__ | Source of the OCR data. Matches [`Source.id`](#the-source-table).
 __userId__ | Person uploading the data. Matches [`User.id`](#the-user-table).
-__fileName__, __fileSize__ | Information about the original file.
+__fileName__ <br> __fileSize__ | Information about the original file.
 __status__ | Initially started, then updated to done if the upload completes normally.
 __startedAt__ | Date/time at the beginning of the upload
 __lastModified__ | Date/time upon completion.
@@ -281,7 +284,7 @@ __ocrText__ | Definition text.
 __status__ | Initially raw, updated to published when an editor picks it up.
 __editorId__ | Editor user, either scheduled (when this field is preassigned) or occasional (when this field is NULL initially).
 __definitionId__ | Corresponding definition ID (NULL if not yet ported).
-__dateAdded__, __dateModified__ | timestamps for insert / last update.
+__dateAdded__ <br> __dateModified__ | timestamps for insert / last update.
 
 ## The `Tree` and `TreeEntry` tables
 
