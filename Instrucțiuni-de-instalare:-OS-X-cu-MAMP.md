@@ -48,7 +48,7 @@ wget -O /tmp/dex-database.sql.gz https://dexonline.ro/static/download/dex-databa
 Ca să o importăm în MySQL, în primul rînd creăm baza de date `dexonline`:
 
 ```bash
-mysql -uroot -proot e "create database dexonline character set utf8"
+mysql -uroot -proot -e "create database dexonline character set utf8"
 ```
 
 După care, importăm Dexonline în baza de date nou creată:
