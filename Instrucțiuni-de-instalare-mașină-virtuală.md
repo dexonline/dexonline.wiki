@@ -11,11 +11,14 @@ ScotchBox este o mașină virtuală Ubuntu pre-configurată pentru dezvoltare we
 Urmează pașii de la https://box.scotch.io/#get-started -> Get Started, pașii 1-5
 
 ## Conectează-te la mașina virtuală
+
   `vagrant ssh`
+- username: vagrant; password: vagrant
 - eu, pe windows, nu am cmdline tool ssh, așa că am luat IP+PORT (exemplu, 127.0.0.1 și 2222) date de `vagrant ssh` și am folosit [Putty](http://www.putty.org/)
 
 ## Rulează scriptul de instalare
-  `wget https://raw.githubusercontent.com/andreiepure/setup-dexonline/master/setup-dex.sh && chmod +x setup-dex.sh && sudo sh setup-dex.sh`
+
+După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.githubusercontent.com/andreiepure/setup-dexonline/master/setup-dex.sh && chmod +x setup-dex.sh && sudo sh setup-dex.sh`
 
 ## Deschide pagina
 
