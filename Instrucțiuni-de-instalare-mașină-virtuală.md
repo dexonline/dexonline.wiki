@@ -46,12 +46,19 @@ Interface: 	IConsole {872da645-4a9b-1727-bee2-5585105b9eed}`
 
 - Check the 2nd adapter - it's #5
 
+![adapter-problem](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-1.png)
+
 - Change adapter settings
+
+![change-adapter-settings](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-2.png)
 
 - Right click the #5
 
-- Check the box (VirtualBox…) and click OK
+![list-of-network-adapters](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-3.png)
 
+- Tick the box (VirtualBox…) and click OK
+
+![select-virtualbox-option](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-4.png)
 
 ## Linux
 
