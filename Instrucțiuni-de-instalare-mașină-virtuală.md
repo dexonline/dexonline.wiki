@@ -45,15 +45,15 @@ Result Code: 	E_FAIL (0x80004005)
 Component: 	ConsoleWrap
 Interface: 	IConsole {872da645-4a9b-1727-bee2-5585105b9eed}`
 
-- Check the 2nd adapter - it's #5
+- Observați că eroarea se referă la __VirtualBox Host-Only Ethernet Adapter #5__. Mai jos, #5 este al doilea adaptor.
 
 ![adapter-problem](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-1.png)
 
-- Change adapter settings
+- Pentru a schimba setările adaptorului, click pe __Change adapter settings__ (meniu stânga) din Control Panel -> Network and Sharing Center:
 
 ![change-adapter-settings](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-2.png)
 
-- Right click the #5
+- Click dreapta pe adaptorul #5 - __VirtualBox Host-Only Network #5__
 
 ![list-of-network-adapters](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-3.png)
 
