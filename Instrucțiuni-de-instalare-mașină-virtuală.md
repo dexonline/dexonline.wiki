@@ -23,3 +23,36 @@ După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.
 ## Deschide pagina
 
 În gazdă (în afara mașinii virtuale), deschide un browser și accesează dexonline la http://192.168.33.10/dexonline/wwwbase/
+
+# Troubleshoot
+
+## Windows
+
+Când rulați `vagrant up`, s-ar putea să primiți o eroare cum că mașina virtuală nu poate fi pornită. Încercați să o porniți manual din VirtualBox și să vedeți ce eroare primiți.
+
+### VERR_VMX_NO_VMX
+
+Eroare: `VT-x is not available (VERR_VMX_NO_VMX).`
+[Soluție](http://druss.co/2015/06/fix-vt-x-is-not-available-verr_vmx_no_vmx-in-virtualbox/)
+
+### VERR_INTNET_FLT_IF_NOT_FOUND
+
+Eroare:
+`Failed to open/create the internal network 'HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter #5' (VERR_INTNET_FLT_IF_NOT_FOUND).
+Failed to attach the network LUN (VERR_INTNET_FLT_IF_NOT_FOUND).
+Result Code: 	E_FAIL (0x80004005)
+Component: 	ConsoleWrap
+Interface: 	IConsole {872da645-4a9b-1727-bee2-5585105b9eed}`
+
+- Check the 2nd adapter - it's #5
+
+- Change adapter settings
+
+- Right click the #5
+
+- Check the box (VirtualBox…) and click OK
+
+
+## Linux
+
+## MacOS
