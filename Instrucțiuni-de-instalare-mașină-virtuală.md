@@ -8,7 +8,7 @@ Mașina virtuală vă permite să contribuiți ușor indiferent de sistemul de o
 
 ScotchBox este o mașină virtuală Ubuntu pre-configurată pentru dezvoltare web, având preinstalate toate programele necesare rulării și dezvoltării dexonline.
 
-Urmează pașii de la https://box.scotch.io/ -> Get Started, pașii 1-5
+Urmează pașii de la https://box.scotch.io/#get-started -> Get Started, pașii 1-5
 
 ## Conectează-te la mașina virtuală
   `vagrant ssh`
