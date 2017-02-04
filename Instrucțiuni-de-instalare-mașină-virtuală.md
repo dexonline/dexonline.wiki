@@ -21,6 +21,8 @@ Urmează pașii de la https://box.scotch.io/#get-started -> Get Started, pașii 
 
 După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.githubusercontent.com/andreiepure/dexonline/master/tools/setup/setup-scotchbox.sh && chmod +x setup-scotchbox.sh && sudo sh setup-scotchbox.sh`
 
+Ți se va cere parola pentru baza de date, introduce `root`. După aceea, scriptul va clona sursele și inițializa baza de date. 
+
 ## 4. Deschide pagina
 
 În gazdă (în afara mașinii virtuale), deschide un browser și accesează dexonline la http://192.168.33.10/dexonline/wwwbase/
