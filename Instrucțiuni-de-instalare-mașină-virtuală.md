@@ -19,7 +19,7 @@ Urmează pașii de la https://box.scotch.io/#get-started -> Get Started, pașii 
 
 ## 3. Rulează scriptul de instalare
 
-După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.githubusercontent.com/andreiepure/setup-dexonline/master/setup-dex.sh && chmod +x setup-dex.sh && sudo sh setup-dex.sh`
+După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.githubusercontent.com/andreiepure/dexonline/master/tools/setup/setup-scotchbox.sh && chmod +x setup-scotchbox.sh && sudo sh setup-scotchbox.sh`
 
 ## 4. Deschide pagina
 
