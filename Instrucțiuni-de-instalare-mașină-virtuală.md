@@ -13,8 +13,11 @@ Urmează pașii de la https://box.scotch.io/#get-started -> Get Started, pașii 
 
 ## 2. Conectează-te la mașina virtuală
 Din directorul pe care l-ai creat la Pasul 1 (care are în el fișierul Vagrantfile), rulează:
+
   `vagrant up`
+
   `vagrant ssh`
+
 - username: vagrant; password: vagrant
 - eu, pe windows, nu am cmdline tool ssh, așa că am luat IP+PORT (exemplu, 127.0.0.1 și 2222) date de `vagrant ssh` și am folosit [Putty](http://www.putty.org/)
 
