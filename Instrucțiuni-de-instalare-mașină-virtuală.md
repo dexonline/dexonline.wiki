@@ -33,6 +33,8 @@ După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.
 
 # Troubleshoot
 
+Am instalat ScotchBox pe Windows. Rog pe cei care vor instala ScotchBox pe Linux sau MacOs să adauge ce probleme întâmpină în secțiunile aferente.
+
 ## Windows
 
 Când rulați `vagrant up`, s-ar putea să primiți o eroare cum că mașina virtuală nu poate fi pornită. Încercați să o porniți manual din VirtualBox și să vedeți ce eroare primiți.
@@ -67,6 +69,7 @@ Interface: 	IConsole {872da645-4a9b-1727-bee2-5585105b9eed}`
 
 ![select-virtualbox-option](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-4.png)
 
-## Linux și MacOS
+## Linux
 
-Am testat pe Windows. Pentru Linux și MacOS, doar pașii de setare ScotchBox diferă.
+## MacOS
+
