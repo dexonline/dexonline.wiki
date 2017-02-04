@@ -67,6 +67,6 @@ Interface: 	IConsole {872da645-4a9b-1727-bee2-5585105b9eed}`
 
 ![select-virtualbox-option](https://github.com/andreiepure/setup-dexonline/blob/master/images/windows-t-shoot-network-4.png)
 
-## Linux
+## Linux și MacOS
 
-## MacOS
+Am testat pe Windows. Pentru Linux și MacOS, doar pașii de setare ScotchBox diferă.
