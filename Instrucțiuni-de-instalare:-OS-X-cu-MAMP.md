@@ -81,7 +81,7 @@ Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va 
 
 Două lucruri avem de modificat în `dex.conf`:
 
-1. Punem `database = mysql://root:root@127.0.0.1/dexonline`
+1. Punem `database = mysql://root:root@localhost/dexonline`
 2. `developmentMode = 1` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
 
 #### Migrarea bazei de date
