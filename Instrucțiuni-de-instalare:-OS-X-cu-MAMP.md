@@ -8,7 +8,11 @@ Pașii presupun că repository-ul `dexonline` va fi descărcat în propriul său
 
 ## Instalare și configurare MAMP
 
-[Descărcați MAMP](https://www.mamp.info/en/downloads/) și instalați-l. Urmează cîțiva pași de configurare:
+[Descărcați MAMP](https://www.mamp.info/en/downloads/) și instalați-l. 
+
+__Atenție!__ Fiindcă dexonline are nevoie de MySQL 5.6, veți avea nevoie de _MAMP 4_ cel puțin.
+
+Urmează cîțiva pași de configurare:
 
 ### Preferințe
 
