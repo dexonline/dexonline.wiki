@@ -5,7 +5,7 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 [![database schema][1]][2]
 
 [1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2-thumb.png
-[2]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2.png
+[2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v2.png
 
 ### Table of Contents  
 [General concepts](#general)  
