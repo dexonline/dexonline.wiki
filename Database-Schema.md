@@ -4,6 +4,30 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 
 # Database Schema
 
+### Table of Contents  
+[The Source table](#source)  
+[The Definition table](#definition)  
+[The Entry table](#entry)  
+[The EntryDefinition table](#entryDefinition)  
+[The Lexem table](#lexeme)  
+[The Inflection table](#inflection)  
+[The InflectedForm table](#inflectedForm)  
+[The ModelType table](#modelType)  
+[The Model table](#model)  
+[The Transform table](#transform)  
+[The ModelDescription table](#modelDescription)  
+[The ParticipleModel table](#participleModel)  
+[The ConstraintMap table](#constraintMap)  
+[The Visual table](#visual)  
+[The VisualTag table](#visualTag)  
+[The OCRLot table](#ocrLot)  
+[The OCR table](#ocr)  
+[The Tree and TreeEntry tables](#tree)  
+[The Meaning table](#meaning)  
+[The Relation table](#relation)  
+[The Tag table](#tag)  
+
+<a name="source"/>
 ## The `Source` table
 
 Source: [Source.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Source.php)
@@ -21,6 +45,7 @@ __publisher__ | The publishing house
 __year__ | The publication year(s)
 __canContribute__ <br> __canModerate__ <br> __canDistribute__ | Flags that dictate the permissions on the source in regards to contributing to it, moderating it, and [distribution](https://dexonline.ro/licenta).
 
+<a name="definition"/>
 ## The `Definition` table
 
 Source: [Definition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Definition.php)
@@ -37,18 +62,21 @@ __internalRep__ | The actual text
 __htmlRep__ | HTML-formatted text, ready for printing in a browser
 __status__ | 0 = active <br> 1 = temporary (not yet reviewed) <br> 2 = deleted <br> 3 = hidden to non-admins
 
+<a name="entry"/>
 ## The `Entry` table
 
 Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Entry.php)
 
 An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexem`](#the-lexem-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
 
+<a name="entryDefintion"/>
 ## The `EntryDefinition` table
 
 Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
 
 This table links [`Entry`](#the-entry-table) to [`Definition`](#the-definition-table) in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
 
+<a name="lexeme"/>
 ## The `Lexem` table
 
 _(Misspelling of "lexeme")_
@@ -73,6 +101,7 @@ __displayOrder__ | order of preference for these models. Does not imply "right" 
 __isLoc__ | You can probably ignore this. Indicates whether the lexem is included in LOC, the Official Word List accepted by the Romanian Scrabble Federation for all its competitions. A few moderators can modify this list.
 __entryId__ | Matches [`Entry.id`](#the-entry-table)
 
+<a name="inflection"/>
 ## The `Inflection` table
 
 Source: [Inflection.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Inflection.php)
@@ -83,6 +112,7 @@ Column | Description
 ------ | -----------
 __modelType__ | For simplicity, each inflection is only used with one part of speech as indicated here.
 
+<a name="inflectedForm"/>
 ## The `InflectedForm` table
 
 Source: [InflectedForm.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/InflectedForm.php)
@@ -109,6 +139,7 @@ select f.form, i.description, f.variant
   order by i.rank, f.variant;
 ```
 
+<a name="modelType"/>
 ## The `ModelType` table
 
 Source: [ModelType.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ModelType.php)
@@ -119,6 +150,7 @@ Column | Description
 ------ | -----------
 __canonical__ | Some model types have "dependants". For example A (adjective) generates the same set of forms as MF (nouns with both masculine and feminine forms, like "constructor"). We only store information about A (the canonical model).
 
+<a name="model"/>
 ## The `Model` table
 
 Source: [FlexModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/FlexModel.php)
@@ -137,12 +169,14 @@ Column | Description
 ------ | -----------
 __flag__ | Not really used now, we used it while we were building the database to allow admins to flag models with problems.
 
+<a name="transform"/>
 ## The `Transform` table
 
 Source: [Transform.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Transform.php)
 
 Transforms are essentially (from -> to) pairs. Each of the three transforms in the example above has an entry in this table.
 
+<a name="modelDescription"/>
 ## The `ModelDescription` table
 
 Source: [ModelDescription.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ModelDescription.php)
@@ -176,6 +210,7 @@ select exponent, Inflection.description, variant, applOrder,
   order by inflectionId, variant, applOrder;
 ```
 
+<a name="participleModel"/>
 ## The `ParticipleModel` table
 
 Source: [ParticipleModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ParticipleModel.php)
@@ -188,6 +223,7 @@ __id__ | Unique numeric ID
 __verbModel__ | The number _(not ID!)_ of the verb model. An entry in Model is guaranteed to exist with type V and number verbModel.
 __adjectiveModel__ | The number (not ID!) of the adjective model. An entry in Model is guaranteed to exist with type A and number adjectiveModel.
 
+<a name="constraintMap"/>
 ## The `ConstraintMap` table
 
 Source: [ConstraintMap.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ConstraintMap.php)
@@ -219,6 +255,7 @@ List of constraints:
 * W = first form of the singular feminine vocative only
 * w = second form of the singular feminine vocative only
 
+<a name="visual"/>
 ## The `Visual` table
 
 Source: [Visual.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Visual.php)
@@ -235,6 +272,7 @@ __entryId__ | The entry to which the image corresponds.
 __userId__ | The ID of the user that has uploaded the image.
 __revised__ | A boolean value to show whether the image has been tagged. If true, then it is ready for display on the corresponding lexeme definition page.
 
+<a name="visualTag"/>
 ## The `VisualTag` table
 
 Source: [VisualTag.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/VisualTag.php)
@@ -252,6 +290,7 @@ __textYCoord__ | The Y coordinate for the centre of the tag text.
 __imgXCoord__ | The X coordinate for the spot where the tag indicates.
 __imgYCoord__ | The Y coordinate for the spot where the tag indicates.
 
+<a name="ocrLot"/>
 ## The `OCRLot` table
 
 Source: [OCRLot.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/OCRLot.php)
@@ -268,6 +307,7 @@ __status__ | Initially started, then updated to done if the upload completes nor
 __startedAt__ | Date/time at the beginning of the upload
 __lastModified__ | Date/time upon completion.
 
+<a name="ocr"/>
 ## The `OCR` table
 
 Source: [OCR.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/OCR.php)
@@ -286,6 +326,7 @@ __editorId__ | Editor user, either scheduled (when this field is preassigned) or
 __definitionId__ | Corresponding definition ID (NULL if not yet ported).
 __dateAdded__ <br> __dateModified__ | timestamps for insert / last update.
 
+<a name="tree"/>
 ## The `Tree` and `TreeEntry` tables
 
 Source: [Tree.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Tree.php) and [TreeEntry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/TreeEntry.php)
@@ -296,6 +337,7 @@ Column | Description
 ------ | -----------
 __status__ | to prevent accidental data loss, trees are never deleted. They can only be marked as hidden.
 
+<a name="meaning"/>
 ## The `Meaning` table
 
 Source: [Meaning.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Meaning.php)
@@ -310,12 +352,14 @@ __breadcrumb__ | Human-readable breadcrumbs, e.g. 1, 1.1, 1.2, 1.2.1, ...
 __userId__ | User adding the meaning.
 __treeId__ | Tree to which the meaning belongs.
 
+<a name="relation"/>
 ## The `Relation` table
 
 Source: [Relation.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Relation.php)
 
 _Relations_ connect _Meanings_ to _Trees_. There are currently four types of relations: synonyms, antonyms, diminutives and augmentatives.
 
+<a name="tag"/>
 ## The `Tag` table
 
 Source: [Tag.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Tag.php)
