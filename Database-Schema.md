@@ -37,7 +37,11 @@ An entry contains multiple **definitions** (the many-to-many mapping is in the `
 
 An entry contains multiple **lexemes** (the many-to-many-mapping is in the `EntryLexem` table). We do this to accommodate variants like _fierăstrău, ferestrău, ferăstrău, herăstrău_ (_saw_). Paper dictionaries have to list _herăstrău_ under the letter "H" in case somebody looks it up there, and provide a placeholder definition ("see _ferăstrău"). We have no such need and we can simply say "_fierăstrău_ can also be referred to as _ferestrău, fierăstrău or herăstrău_".
 
-The lexeme mostly holds morphological information (the conjugations / declensions). For that reason, sometimes it is useful to associate one lexem with multiple entries. For example, _broască_ (_frog_) and _broască_ (_lock_) are declined identically, so there is no need to split the lexem.
+The lexeme mostly holds morphological information (the conjugations / declensions). For that reason, sometimes it is useful to associate one lexeme with multiple entries. For example, _broască_ (_frog_) and _broască_ (_lock_) are declined identically, so there is no need to split the lexeme.
+
+An entry may also contain **meaning trees.** The aim of a meaning tree is to compare and summarize all the definitions for an entry, which are often redundant and, on occasion, conflicting. This effort is beginning to gain momentum, but we still only have about 3,000 meaning trees. They are not live on dexonline.ro yet, but you can see them in action but setting `showTrees = true` in `dex.conf`.
+
+Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
 
 <a name="source"/>
 ## The `Source` table
