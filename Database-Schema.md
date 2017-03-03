@@ -4,6 +4,9 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 
 # Database Schema
 
+[[ ../raw/master/wwwbase/img/github/schema-v2.png | height = 100px ]]
+![Database schema](../raw/master/wwwbase/img/github/schema-v2.png)
+
 ### Table of Contents  
 [General concepts](#general)  
 [The Source table](#source)  
