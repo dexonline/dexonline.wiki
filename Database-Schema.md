@@ -5,6 +5,7 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 # Database Schema
 
 ### Table of Contents  
+[General concepts](#general)  
 [The Source table](#source)  
 [The Definition table](#definition)  
 [The Entry table](#entry)  
@@ -26,6 +27,17 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 [The Meaning table](#meaning)  
 [The Relation table](#relation)  
 [The Tag table](#tag)  
+
+<a name="general"/>
+## General concepts
+
+The **entry** is the central point that coordinates other pieces of information related to definitions. For example, there will be an entry for _pâine_ (_bread_). There will be two entries for _broască_ since it has two meanings (_frog_ or _lock_). Entries don't have a lot of information of their own.
+
+An entry contains multiple **definitions** (the many-to-many mapping is in the `EntryDefinition` table). One entry obviously needs to hold multiple definitions (usually from different dictionaries). The converse is also true because sometimes dictionaries group several meanings into a single definitions, whereas we decide to split them into different entries. A hypothetical example might be _urât_ (_ugly_) versus _urât_ (_boredom_).
+
+An entry contains multiple **lexemes** (the many-to-many-mapping is in the `EntryLexem` table). We do this to accommodate variants like _fierăstrău, ferestrău, ferăstrău, herăstrău_ (_saw_). Paper dictionaries have to list _herăstrău_ under the letter "H" in case somebody looks it up there, and provide a placeholder definition ("see _ferăstrău"). We have no such need and we can simply say "_fierăstrău_ can also be referred to as _ferestrău, fierăstrău or herăstrău_".
+
+The lexeme mostly holds morphological information (the conjugations / declensions). For that reason, sometimes it is useful to associate one lexem with multiple entries. For example, _broască_ (_frog_) and _broască_ (_lock_) are declined identically, so there is no need to split the lexem.
 
 <a name="source"/>
 ## The `Source` table
