@@ -69,7 +69,7 @@ Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/mo
 
 An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexem`](#the-lexem-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
 
-<a name="entryDefintion"/>
+<a name="entryDefinition"/>
 ## The `EntryDefinition` table
 
 Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
