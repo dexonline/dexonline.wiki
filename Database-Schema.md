@@ -2,10 +2,10 @@ _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu trad
 
 __Note:__ This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected.
 
-# Database Schema
+[![database schema][1]][2]
 
-[[https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2.png|height=100px]]
-![Database schema](../raw/master/wwwbase/img/github/schema-v2.png)
+[1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2-thumb.png
+[2]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2.png
 
 ### Table of Contents  
 [General concepts](#general)  
