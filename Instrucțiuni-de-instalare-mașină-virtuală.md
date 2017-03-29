@@ -53,7 +53,7 @@ După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.
 
 # Troubleshoot
 
-Am instalat ScotchBox pe Windows. Rog pe cei care vor instala ScotchBox pe Linux sau MacOs să adauge ce probleme întâmpină în secțiunile aferente.
+Am instalat ScotchBox pe Windows. Rog pe cei care vor instala ScotchBox pe Linux sau macOs să adauge ce probleme întâmpină în secțiunile aferente.
 
 <a name="windows"/>
 
@@ -103,6 +103,6 @@ TODO
 
 <a name="mac"/>
 
-## MacOS
+## macOS
 
 TODO
