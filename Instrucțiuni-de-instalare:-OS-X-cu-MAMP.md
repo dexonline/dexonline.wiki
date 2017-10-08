@@ -90,7 +90,7 @@ Uneori schema bazei de date trebuie modificată, iar toate modificările asupra 
 
 ```bash
 export PATH=/Applications/MAMP/Library/bin/:$PATH
-php tools/migrate.php
+php tools/migration.php
 ```
 
 Acest mic tool va verifica versiunea bazei de date și va aplica patch-urile necesare, în ordine. 
