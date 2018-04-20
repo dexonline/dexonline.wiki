@@ -23,7 +23,7 @@ Each plugin may have its own config variables. Please put them in the same secti
 
 ### Write the plugin class
 
-Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override any existing `Plugin` methods (by default they change nothing). Examples are:
+Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override `Plugin` methods for which you wish to take any actions (by default they do nothing). Examples are:
 
 * `htmlHead()`: whatever you print here will be printed in the HTML, at the end of the `<head>` tag;
 * `cssJsSmarty()`: use this function to include CSS and JS files and to set Smarty variables;
