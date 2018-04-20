@@ -31,6 +31,14 @@ Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override any
 
 See the existing plugins for examples.
 
+## Naming conventions
+
+* plugin classes are named `phplib/plugins/CamelCase.php`;
+* plugin templates go in `templates/plugins/camelCase/*.tpl`;
+* plugin CSS goes in `wwwbase/css/plugins/camelCase/*.css`;
+* plugin JS goes in `wwwbase/js/plugins/camelCase/*.js`;
+* plugin fonts go in `wwwbase/fonts/plugins/camelCase/*.ttf`;
+
 ## Optionally extend the plugin class
 
 Plugins are notified at various points during the code flow and invited to modify the HTML and/or the search results. If you need your plugin to modify things it doesn't currently have access to, then:
@@ -41,3 +49,8 @@ Plugins are notified at various points during the code flow and invited to modif
 
 ## Brief rationale
 
+Before this plugin mechanism existed, every occasional prank was intertwined in the normal page logic. For example, the Spoof plugin had 30 lines of code sprinkled throughout `search.php`. This made the actual search algorithm harder to follow.
+
+Instead, we allow plugins to register themselves as listeners (by declaring them in `dex.conf`). Then, at certain points in the PHP code and Smarty templates, we call certain methods and invite plugins to output their own code. For example, in the `<head>` tag we call each plugin's `htmlHead()` method, at which point they may choose to include fonts.
+
+This is less than ideal, but plugins by nature may want to modify lots of things. It is better to have calls to listeners all over the place than to have actual plugin code there.
