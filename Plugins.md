@@ -30,3 +30,14 @@ Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override any
 * `searchInflected()`: this function is notified that a normal ("inflected form") search is complete and the definition list is available for tweaking.
 
 See the existing plugins for examples.
+
+## Optionally extend the plugin class
+
+Plugins are notified at various points during the code flow and invited to modify the HTML and/or the search results. If you need your plugin to modify things it doesn't currently have access to, then:
+
+* Add a new method to `Plugin.php`. The method should have an empty body so that it does nothing by default and children don't have to bother extending it.
+* From the point where you would like your plugin to make modifications, call the method using `Plugin::notify('methodName', $arg1, $arg2, ...)`.
+* Implement the method in your plugin class.
+
+## Brief rationale
+
