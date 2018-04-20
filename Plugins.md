@@ -6,7 +6,7 @@ Plugins are classes that may modify parts of a normal page's logic. Examples cur
 
 To write a new plugin, follow the steps below.
 
-## Enable the plugin
+### Enable the plugin
 
 Plugins are declared in `dex.conf` in the `[plugins]` section:
 
@@ -21,7 +21,7 @@ plugin[] = Typewriter
 
 Each plugin may have its own config variables. Please put them in the same section, `[plugins]`.
 
-## Write the plugin class
+### Write the plugin class
 
 Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override any existing `Plugin` methods (by default they change nothing). Examples are:
 
@@ -31,7 +31,7 @@ Add a class under `phplib/plugins/`, extending `phplib/Plugin.php`. Override any
 
 See the existing plugins for examples.
 
-## Naming conventions
+### Naming conventions
 
 * plugin classes are named `phplib/plugins/CamelCase.php`;
 * plugin templates go in `templates/plugins/camelCase/*.tpl`;
@@ -39,7 +39,7 @@ See the existing plugins for examples.
 * plugin JS goes in `wwwbase/js/plugins/camelCase/*.js`;
 * plugin fonts go in `wwwbase/fonts/plugins/camelCase/*.ttf`;
 
-## Optionally extend the plugin class
+### Optionally extend the plugin class
 
 Plugins are notified at various points during the code flow and invited to modify the HTML and/or the search results. If you need your plugin to modify things it doesn't currently have access to, then:
 
@@ -47,7 +47,7 @@ Plugins are notified at various points during the code flow and invited to modif
 * From the point where you would like your plugin to make modifications, call the method using `Plugin::notify('methodName', $arg1, $arg2, ...)`.
 * Implement the method in your plugin class.
 
-## Brief rationale
+### Brief rationale
 
 Before this plugin mechanism existed, every occasional prank was intertwined in the normal page logic. For example, the Spoof plugin had 30 lines of code sprinkled throughout `search.php`. This made the actual search algorithm harder to follow.
 
