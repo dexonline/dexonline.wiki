@@ -72,3 +72,5 @@ To do the actual translation:
 
 * Run _Catalog > Update from sources_.
 * Translate any new strings.
+
+Please note that Apache (and possibly other HTTP servers) tend to cache the translated catalog. If you notice your newly added translations aren't being picked up, please restart Apache.
