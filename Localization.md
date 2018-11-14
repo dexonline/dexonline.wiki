@@ -13,7 +13,7 @@ or, with argument support,
 :{Locale::number($wordsTotal)}
 :{Locale::number($wordsLastMonth)}}
 ```
-We use poedit to build catalogs for translations to Romanian. So far these are the only languages we support.
+We use poedit to build the catalog of Romanian translations. So far these are the only languages we support.
 
 ## Installation
 
@@ -25,10 +25,11 @@ We use poedit to build catalogs for translations to Romanian. So far these are t
 
 We'd like to keep up with localization. You don't need to do the translation yourself, but we'd appreciate it if you tagged the strings that need be localized.
 
-* In PHP, just add a call to `_()` (a nice alias for `gettext()`) around all literal strings. So instead of 
+* In PHP, write any literal strings in English and surround them with a call to `_()` (a nice alias for `gettext()`). So instead of 
 
 ```php
-return 'login failed';
+return 'login failed'; // or
+return 'autentificare eșuată';
 ```
 
 please say
@@ -43,7 +44,7 @@ return _('login failed');
 {'String to be localized'|_}
 ```
 
-You can use `sprintf()` in both PHP and Smarty so you can localize parametric sentences:
+You can use `sprintf()` in both PHP and Smarty so you can localize parametric sentences. Make sure to call `gettext()` first and only then `sprintf()`.
 
 ```php
 {'Your search %s returned %d results.'|_|sprintf:$query:$numResults}
@@ -51,7 +52,7 @@ You can use `sprintf()` in both PHP and Smarty so you can localize parametric se
 
 ## Contributing translations
 
-This is optional, but we'll love you if you localize your own code! We use poedit for translation. It needs some light customization for the Smarty syntax (poedit doesn't know it by default).
+This is optional, but we'll love you if you contribute your own translations! We use poedit for translating. It needs some light customization for the Smarty syntax (poedit doesn't know it by default).
 
 * Install poedit.
 * Run
