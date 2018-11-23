@@ -120,9 +120,9 @@ __noAccent__ | If _true_, indicates that this lexeme does not need an accent. Ot
 __consistentAccent__ | _True_ if the combination of form and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
 __modelType__ <br> __modelNumber__ | The declension model for this lexeme
 __restriction__ | A set of case-sensitive letters indicating that this lexeme only generates a subset of the allowed word forms for the lexeme's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
-__displayOrder__ | order of preference for these models. Does not imply "right" or "wrong" in the linguistic sense. It is simply used so that a lexeme's models can be displayed consistently in the same order every time.
-__isLoc__ | You can probably ignore this. Indicates whether the lexeme is included in LOC, the Official Word List accepted by the Romanian Scrabble Federation for all its competitions. A few moderators can modify this list.
-__entryId__ | Matches [`Entry.id`](#the-entry-table)
+__apheresis__ | Indicates that this lexeme was created through _apheresis_, which is the disappearance of the first letter. For example the participle _înrudit_ (_akin_) can fuse with a previous word and become _-nrudit_. In this case, all its inflected forms also lose the initial _î_.
+__hasApheresis__ | Indicates that forms of this lexeme that begin with _î_ can also exist without the _î_. For the verb _a fi_ (_to be_), the popular forms _(eu) îs_ and _(el) îi_ become _-s_ and _-i_.
+__hasApocope__ | Indicates that certain forms of this lexeme may lose their final letter, for example _copilu-_ for _copilul_ (_the child_). This omission is called an _apocope_.
 
 <a name="inflection"/>
 
@@ -152,6 +152,8 @@ __lexemeId__ | Matches [`Lexeme.id`](#the-lexeme-table)
 __inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
 __recommended__ | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
+__apheresis__ | true if this form was generated through apheresis (has lost the initial leteter).
+__apocope__ | true if this form was generated through apocope (has lost the final leteter).
 
 __Example:__ Here is a SQL query that lists the paradigm for "știucă":
 
