@@ -13,6 +13,7 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 [The Definition table](#definition)  
 [The Entry table](#entry)  
 [The EntryDefinition table](#entryDefinition)  
+[The EntryLexeme table](#entryLexeme)  
 [The Lexeme table](#lexeme)  
 [The Inflection table](#inflection)  
 [The InflectedForm table](#inflectedForm)  
@@ -99,6 +100,14 @@ An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one o
 Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
 
 This table links [`Entry`](#the-entry-table) to [`Definition`](#the-definition-table) in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
+
+<a name="entryLexeme"/>
+
+## The `EntryLexeme` table
+
+Source: [EntryLexeme.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryLexeme.php)
+
+This table links [`Entry`](#the-entry-table) to [`Lexeme`](#the-lexeme-table) in a many-to-many relationship.
 
 <a name="lexeme"/>
 
