@@ -221,7 +221,6 @@ __modelId__ | Matches [`Model.id`](#the-model-table)
 __inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter where multiple variants are allowed for the same `inflectionId`. Matches [`InflectedForm.variant`](#the-inflectedform-table).
 __applOrder__ | When multiple letter transformations are necessary to obtain the inflected form from the base form, the order in which we apply the transforms is important, hence this field (0-based).
-__isLoc__ | Whether this (modelId, inflectionId, variant) is accepted in LOC. Only meaningful for rows where `applOrder = 0`;
 __recommended__ | true if the resulting inflected form is still in use in current speech.
 __apocope__ | true if lexemes of this model can lose the final letter for this inflected form.
 __transformId__ | Matches [`Transform.id`](#the-transform-table).
