@@ -13,7 +13,7 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 [The Definition table](#definition)  
 [The Entry table](#entry)  
 [The EntryDefinition table](#entryDefinition)  
-[The Lexem table](#lexeme)  
+[The Lexeme table](#lexeme)  
 [The Inflection table](#inflection)  
 [The InflectedForm table](#inflectedForm)  
 [The ModelType table](#modelType)  
@@ -39,7 +39,7 @@ The **entry** is the central point that coordinates other pieces of information 
 
 An entry contains multiple **definitions** (the many-to-many mapping is in the `EntryDefinition` table). One entry obviously needs to hold multiple definitions (usually from different dictionaries). The converse is also true: a definition may belong to several entries. This is because sometimes dictionaries group several meanings into a single definition, whereas we decide to split them across different entries. A hypothetical example might be _urât_ (_ugly_) versus _urât_ (_boredom_).
 
-An entry contains multiple **lexemes** (the many-to-many-mapping is in the `EntryLexem` table). We do this to accommodate variants like _fierăstrău, ferestrău, ferăstrău, herăstrău_ (_saw_). Paper dictionaries have to list _herăstrău_ under the letter "H" in case somebody looks it up there, then provide a placeholder definition ("see _ferăstrău_"). We have no such need and we can simply say "_fierăstrău_ can also be referred to as _ferestrău, fierăstrău or herăstrău_".
+An entry contains multiple **lexemes** (the many-to-many-mapping is in the `EntryLexeme` table). We do this to accommodate variants like _fierăstrău, ferestrău, ferăstrău, herăstrău_ (_saw_). Paper dictionaries have to list _herăstrău_ under the letter "H" in case somebody looks it up there, then provide a placeholder definition ("see _ferăstrău_"). We have no such need and we can simply say "_fierăstrău_ can also be referred to as _ferestrău, fierăstrău or herăstrău_".
 
 The lexeme mostly holds morphological information (the conjugations / declensions). For that reason, sometimes it is useful to associate one lexeme with multiple entries. For example, _broască_ (_frog_) and _broască_ (_lock_) are declined identically, so there is no need to split the lexeme.
 
@@ -90,7 +90,7 @@ __status__ | 0 = active <br> 1 = temporary (not yet reviewed) <br> 2 = deleted <
 
 Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Entry.php)
 
-An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexem`](#the-lexem-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
+An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexeme`](#the-lexeme-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
 
 <a name="entryDefinition"/>
 
@@ -102,11 +102,9 @@ This table links [`Entry`](#the-entry-table) to [`Definition`](#the-definition-t
 
 <a name="lexeme"/>
 
-## The `Lexem` table
+## The `Lexeme` table
 
-_(Misspelling of "lexeme")_
-
-Source: [Lexem.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Lexem.php)
+Source: [Lexeme.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Lexeme.php)
 
 A _Lexeme_ is essentially a word. Homonyms get separate lexemes each.
 
@@ -118,12 +116,12 @@ __formNoAccent__ <br> __formUtf8General__ | These two have equal values, obtaine
 __reverse__ | the reverse of _formNoAccent_. Only used in certain admin tools where we need suffix matching.
 __description__ | Generally used to distinguish among homonyms.
 __comment__ | Admins can add comments. All lexemes with non-empty comments are reported on the admin page and should be reviewed and fixed.
-__noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexems for which form does not include an accent.
+__noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexemes for which form does not include an accent.
 __consistentAccent__ | _True_ if the combination of form and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
-__modelType__ <br> __modelNumber__ | The declension model for this lexem
-__restriction__ | A set of case-sensitive letters indicating that this lexem only generates a subset of the allowed word forms for the lexem's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
-__displayOrder__ | order of preference for these models. Does not imply "right" or "wrong" in the linguistic sense. It is simply used so that a lexem's models can be displayed consistently in the same order every time.
-__isLoc__ | You can probably ignore this. Indicates whether the lexem is included in LOC, the Official Word List accepted by the Romanian Scrabble Federation for all its competitions. A few moderators can modify this list.
+__modelType__ <br> __modelNumber__ | The declension model for this lexeme
+__restriction__ | A set of case-sensitive letters indicating that this lexeme only generates a subset of the allowed word forms for the lexeme's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
+__displayOrder__ | order of preference for these models. Does not imply "right" or "wrong" in the linguistic sense. It is simply used so that a lexeme's models can be displayed consistently in the same order every time.
+__isLoc__ | You can probably ignore this. Indicates whether the lexeme is included in LOC, the Official Word List accepted by the Romanian Scrabble Federation for all its competitions. A few moderators can modify this list.
 __entryId__ | Matches [`Entry.id`](#the-entry-table)
 
 <a name="inflection"/>
@@ -144,13 +142,13 @@ __modelType__ | For simplicity, each inflection is only used with one part of sp
 
 Source: [InflectedForm.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/InflectedForm.php)
 
-This stores all the inflected forms for all the lexemes. All these forms are generated according to the lexem's model type and number.
+This stores all the inflected forms for all the lexemes. All these forms are generated according to the lexeme's model type and number.
 
 Column | Description
 ------ | -----------
 __form__ | The form, including an (') for the accent
-__formNoAccent__ <br> __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexem.formNoAccent`](#the-lexem-table) and [`Lexem.formUtf8General`](#the-lexem-table).
-__lexemId__ | Matches [`Lexem.id`](#the-lexem-table)
+__formNoAccent__ <br> __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexeme.formNoAccent`](#the-lexeme-table) and [`Lexeme.formUtf8General`](#the-lexeme-table).
+__lexemeId__ | Matches [`Lexeme.id`](#the-lexeme-table)
 __inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
 __recommended__ | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
@@ -159,8 +157,8 @@ __Example:__ Here is a SQL query that lists the paradigm for "știucă":
 
 ```sql
 select f.form, i.description, f.variant
-  from Lexem l
-  join InflectedForm f on l.id = f.lexemId
+  from Lexeme l
+  join InflectedForm f on l.id = f.lexemeId
   join Inflection i on f.inflectionId = i.id
   where l.formNoAccent = 'știucă'
   order by i.rank, f.variant;
@@ -172,7 +170,7 @@ select f.form, i.description, f.variant
 
 Source: [ModelType.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ModelType.php)
 
-The model types roughly correspond to parts of speech. One interesting model type is T (temporary). It indicates that we do not yet have a paradigm for this lexem. An admin will have to look at it and establish the correct model type and number. Until then, we do not display any paradigm for this lexem when the user searches for it.
+The model types roughly correspond to parts of speech. One interesting model type is T (temporary). It indicates that we do not yet have a paradigm for this lexeme. An admin will have to look at it and establish the correct model type and number. Until then, we do not display any paradigm for this lexeme when the user searches for it.
 
 Column | Description
 ------ | -----------
@@ -184,7 +182,7 @@ __canonical__ | Some model types have "dependants". For example A (adjective) ge
 
 Source: [FlexModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/FlexModel.php)
 
-This is the core of the inflection generator. The way we generate the inflected forms of each word is to group words into models. All the words having the same model are declensed the same way (in terms of letter transformations). Some models have thousands of words, while some models only have one word (these are basically exceptions). For every model we chose an exponent word and we enumerated its inflected forms explicitly. Then we extracted a set of "transformations" that transform the base form in each inflected form. To generate the paradigm of another lexem with the same model, we apply the same transforms.
+This is the core of the inflection generator. The way we generate the inflected forms of each word is to group words into models. All the words having the same model are declensed the same way (in terms of letter transformations). Some models have thousands of words, while some models only have one word (these are basically exceptions). For every model we chose an exponent word and we enumerated its inflected forms explicitly. Then we extracted a set of "transformations" that transform the base form in each inflected form. To generate the paradigm of another lexeme with the same model, we apply the same transforms.
 
 __Example:__ Model `F117` has the exponent `c'arte` (_book_). The plural of `c'arte` is `c'ărți` (_books_). Hence, the transform list to generate the plural is:
 
@@ -405,7 +403,7 @@ _Relations_ connect _Meanings_ to _Trees_. There are currently four types of rel
 
 Source: [Tag.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Tag.php)
 
-Tags are little bits of information like `regional`, `ironic` or `obscene`. Tags can be attached to meanings, lexemes and definitions (via the `MeaningTag`, `LexemTag` and `DefinitionTag` tables, respectively).
+Tags are little bits of information like `regional`, `ironic` or `obscene`. Tags can be attached to meanings, lexemes and definitions (via the `MeaningTag`, `LexemeTag` and `DefinitionTag` tables, respectively).
 
 Column | Description
 ------ | -----------
