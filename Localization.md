@@ -68,7 +68,7 @@ poedit locale/ro_RO.utf8/LC_MESSAGES/messages.po
 
 * Go to _Edit > Preferences_ and enter your name and email address.
 * Under _Edit > Preferences > Extractors_, hit _+_ to add a new parser. Set these values:
-  * language: Smarty
+  * language = Smarty
   * extensions = *.tpl
   * parser command = php /path/to/dexonline/phplib/smarty-plugins/tsmarty2c.php -o %o %F
   * an item in input files list = %f
