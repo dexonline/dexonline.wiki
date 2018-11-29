@@ -1,18 +1,18 @@
 ## Basics
 
-The _dexonline_ database is in Romanian. Part of the interface, however, has localization support (in general, the part that's visible to unprivileged users; we don't strive to localize the admin interface). To achieve this, strings in PHP and in Smarty templates are written in English and surrounded by call to `gettext()`, such as
+The _dexonline_ database is in Romanian. Part of the interface, however, has localization support (in general, the part that's visible to unprivileged users; we don't strive to localize the admin interface). To achieve this, strings in PHP and in Smarty templates are written in English and surrounded by calls to `gettext()`, such as
 
-```pjp
-{'Dictionaries of the Romanian language'|_}
+```php
+{t}Dictionaries of the Romanian language{/t}
 ```
 
 or, with argument support,
 
 ```php
-{'Current status: %s definitions, of which %s learned last month.'|_|sprintf
-:{Locale::number($wordsTotal)}
-:{Locale::number($wordsLastMonth)}}
+{t 1=Locale::number($wordsTotal) 2=Locale::number($wordsLastMonth)}
+Current status: %1 definitions, of which %2 learned last month.{/t}
 ```
+
 We use poedit to build the catalog of Romanian translations. So far these are the only languages we support.
 
 ## Installation
@@ -38,16 +38,21 @@ please say
 return _('login failed');
 ```
 
-* In Smarty templates, use the `_` variable modifier around string literals. We recommend doing this at paragraph level:
+* In Smarty templates, use the `{t}` block around string literals. We recommend doing this at paragraph level:
 
 ```php
-{'String to be localized'|_}
+{t}String to be localized{/t}
 ```
 
-You can use `sprintf()` in both PHP and Smarty so you can localize parametric sentences. Make sure to call `gettext()` first and only then `sprintf()`.
+We use the [smarty-gettext](https://github.com/smarty-gettext/smarty-gettext) module. Please read its documentation, including the localization of plurals such as:
 
 ```php
-{'Your search %s returned %d results.'|_|sprintf:$query:$numResults}
+{t
+  count=count($results)
+  1=count($results)
+  2=$query
+  plural="%1 results for %2"}
+One result for %2{/t}
 ```
 
 ## Contributing translations
@@ -65,7 +70,7 @@ poedit locale/ro_RO.utf8/LC_MESSAGES/messages.po
 * Under _Edit > Preferences > Extractors_, hit _+_ to add a new parser. Set these values:
   * language: Smarty
   * extensions = *.tpl
-  * parser command = php /path/to/dexonline/tools/tplPoeditParser.php %o %F
+  * parser command = php /path/to/dexonline/phplib/smarty-plugins/tsmarty2c.php -o %o %F
   * an item in input files list = %f
 
 To do the actual translation:
