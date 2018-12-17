@@ -63,7 +63,7 @@ This is optional, but we'll love you if you contribute your own translations! We
 * Run
 
 ```bash
-poedit locale/ro_RO.utf8/LC_MESSAGES/messages.po
+poedit locale/<your_language>/LC_MESSAGES/messages.po
 ```
 
 * Go to _Edit > Preferences_ and enter your name and email address.
