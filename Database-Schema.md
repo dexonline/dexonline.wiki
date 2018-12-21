@@ -44,7 +44,7 @@ An entry contains multiple **lexemes** (the many-to-many-mapping is in the `Entr
 
 The lexeme mostly holds morphological information (the conjugations / declensions). For that reason, sometimes it is useful to associate one lexeme with multiple entries. For example, _broască_ (_frog_) and _broască_ (_lock_) are declined identically, so there is no need to split the lexeme.
 
-An entry may also contain **meaning trees.** The aim of a meaning tree is to compare and summarize all the definitions for an entry, which are often redundant and, on occasion, conflicting. This effort is beginning to gain momentum, but we still only have about 3,000 meaning trees. They are not live on dexonline.ro yet, but you can see them in action by setting `showTrees = true` in `dex.conf`.
+An entry may also contain **meaning trees.** The aim of a meaning tree is to compare and summarize all the definitions for an entry, which are often redundant and, on occasion, conflicting. We have about 20,000 published meaning trees as of December 2018. You can see them in the _sinteză_ (_synthesis_) tab where available, for example [veni](https://dexonline.ro/definitie/veni/sinteza) or [urs](https://dexonline.ro/definitie/urs/sinteza).
 
 Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
 
