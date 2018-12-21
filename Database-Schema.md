@@ -103,7 +103,14 @@ __volume__ <br> __page__ | Position in the original edition. Useful when we have
 
 Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Entry.php)
 
-An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more [`Lexeme`](#the-lexeme-table)s having identical meanings. Each lexeme belongs to _exactly one entry_.
+An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more lexemes, definitions, and meaning trees.
+
+Column | Description
+------ | -----------
+__id__ | Unique numeric ID.
+__description__ | Free text, publicly visible.
+__structuristId__ <br> __structStatus__ | Owner of the structuring effort for this entry and progress status.
+__adult__ | True if the entry deals with topics unsuitable for children. Used to hide ads on affected pages.
 
 <a name="entryDefinition"/>
 
