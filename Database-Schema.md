@@ -180,8 +180,8 @@ __lexemeId__ | Matches [`Lexeme.id`](#the-lexeme-table)
 __inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
 __variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
 __recommended__ | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
-__apheresis__ | true if this form was generated through apheresis (has lost the initial leteter).
-__apocope__ | true if this form was generated through apocope (has lost the final leteter).
+__apheresis__ | true if this form was generated through apheresis (has lost the initial letter).
+__apocope__ | true if this form was generated through apocope (has lost the final letter).
 
 __Example:__ Here is a SQL query that lists the paradigm for "știucă":
 
