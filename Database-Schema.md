@@ -25,6 +25,7 @@ Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for
 
 The corresponding PHP classes are in the [phplib/models](https://github.com/dexonline/dexonline/tree/master/phplib/models) directory.
 
+* [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Definition|Database-schema:-the-Definition-table]]
 * [[Entry|Database-schema:-the-Entry-table]]
 * [[EntryDefinition|Database-schema:-the-EntryDefinition-table]]
@@ -35,55 +36,9 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[Model|Database-schema:-the-Model-table]]
 * [[ModelDescription|Database-schema:-the-ModelDescription-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
+* [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
-
-<a name="participleModel"/>
-
-## The `ParticipleModel` table
-
-Source: [ParticipleModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ParticipleModel.php)
-
-Lexemes labeled with the `model_type = VT` are transitive verbs and their participle form should be declined as an adjective. For example, _a speria_ (_to scare_) has the participle _speriat_ (scared), which has the usual adjective forms _speriată_, _speriați_, _speriate_ etc. Commonly, this adjective is declined according to the model `A2`, but not always. The `participleModel` indicates, for every verb model, the corresponding adjective model to be used for participles.
-
-Column | Description
------- | -----------
-`id` | Unique numeric ID
-`verbModel` | The number _(not ID!)_ of the verb model. An entry in Model is guaranteed to exist with type V and number verbModel.
-`adjectiveModel` | The number (not ID!) of the adjective model. An entry in Model is guaranteed to exist with type A and number adjectiveModel.
-
-<a name="constraintMap"/>
-
-## The `ConstraintMap` table
-
-Source: [ConstraintMap.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/ConstraintMap.php)
-
-For each restriction, this table lists the forbidden inflected forms. For example, if an 'M' model (masculine noun) is tagged with the restriction 'S', then it will only generate singular forms, as shown by the query:
-
-```sql
-select *
-  from Inflection
-  where modelType = 'M'
-    and id not in (
-      select inflectionId
-      from ConstraintMap
-        where code = 'S'
-    );
-```
-
-With the addition of the vocative case, we ran into situations where the model allows two forms (copil -> copilule and copile), but some lexemes only have one of these (cal -> calule, but not cale). Hence, the variant field in ConstraintMap specifies the number of the forbidden variant (0-based). The special value -1 forbids all variants.
-
-List of constraints:
-
-* S = singular
-* P = plural
-* U = unipersonal (verbs only)
-* I = impersonal (verbs only)
-* T = past tenses (verbs only)
-* V = first form of the singular masculine/neutral vocative only
-* v = second form of the singular masculine/neutral vocative only
-* W = first form of the singular feminine vocative only
-* w = second form of the singular feminine vocative only
 
 <a name="visual"/>
 
