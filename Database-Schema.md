@@ -21,39 +21,15 @@ An entry may also contain **meaning trees.** The aim of a meaning tree is to com
 
 Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
 
-* [[Database-schema:-the-Source-table]]
-* [[Database-schema:-the-Definition-table]]
+## Tables
 
-<a name="entry"/>
+The corresponding PHP classes are in the [phplib/models](https://github.com/dexonline/dexonline/tree/master/phplib/models) directory.
 
-## The `Entry` table
-
-Source: [Entry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Entry.php)
-
-An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one or more lexemes, definitions, and meaning trees.
-
-Column | Description
------- | -----------
-`id` | Unique numeric ID.
-`description` | Free text, publicly visible.
-`structuristId` <br> `structStatus` | Owner of the structuring effort for this entry and progress status.
-`adult` | True if the entry deals with topics unsuitable for children. Used to hide ads on affected pages.
-
-<a name="entryDefinition"/>
-
-## The `EntryDefinition` table
-
-Source: [EntryDefinition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryDefinition.php)
-
-This table links [`Entry`](#the-entry-table) to [`Definition`](#the-definition-table) in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
-
-<a name="entryLexeme"/>
-
-## The `EntryLexeme` table
-
-Source: [EntryLexeme.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/EntryLexeme.php)
-
-This table links [`Entry`](#the-entry-table) to [`Lexeme`](#the-lexeme-table) in a many-to-many relationship.
+* [[Definition|Database-schema:-the-Definition-table]]
+* [[Entry|Database-schema:-the-Entry-table]]
+* [[EntryDefinition|Database-schema:-the-EntryDefinition-table]]
+* [[EntryLexeme|Database-schema:-the-EntryLexeme-table]]
+* [[Source|Database-schema:-the-Source-table]]
 
 <a name="lexeme"/>
 
