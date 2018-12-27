@@ -1,0 +1,1 @@
+This table links `Entry` to `Definition` in a many-to-many relationship. This table may contain errors, linking definitions to the incorrect homonym (words with identical spelling but different meanings).
