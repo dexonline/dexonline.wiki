@@ -1,1 +1,2 @@
-This table links `Entry` to `Lexeme` in a many-to-many relationship.
+This is a mapping table, as discussed in the [[main schema page|Database schema]]. Additionally,
+
