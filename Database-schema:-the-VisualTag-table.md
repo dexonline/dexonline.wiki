@@ -6,7 +6,5 @@ Column | Description
 `imageId` | The image on which the tags will be drawn.
 `entryId` | The ID of the entry that corresponds to this tag.
 `label` | The display value of the tag.
-`textXCoord` | The X coordinate for the centre of the tag text.
-`textYCoord` | The Y coordinate for the centre of the tag text.
-`imgXCoord` | The X coordinate for the spot where the tag indicates.
-`imgYCoord` | The Y coordinate for the spot where the tag indicates.
+`textXCoord` <br> `textYCoord` | Coordinates of the centre of the tag text.
+`imgXCoord` <br> `imgYCoord` | Coordinates of the tag pointer.
