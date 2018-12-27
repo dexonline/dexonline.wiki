@@ -32,28 +32,9 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[InflectedForm|Database-schema:-the-InflectedForm-table]]
 * [[Inflection|Database-schema:-the-Inflection-table]]
 * [[Lexeme|Database-schema:-the-Lexeme-table]]
+* [[Model|Database-schema:-the-Model-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
 * [[Source|Database-schema:-the-Source-table]]
-
-<a name="model"/>
-
-## The `Model` table
-
-Source: [FlexModel.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/FlexModel.php)
-
-This is the core of the inflection generator. The way we generate the inflected forms of each word is to group words into models. All the words having the same model are declensed the same way (in terms of letter transformations). Some models have thousands of words, while some models only have one word (these are basically exceptions). For every model we chose an exponent word and we enumerated its inflected forms explicitly. Then we extracted a set of "transformations" that transform the base form in each inflected form. To generate the paradigm of another lexeme with the same model, we apply the same transforms.
-
-`Example:` Model `F117` has the exponent `c'arte` (_book_). The plural of `c'arte` is `c'ărți` (_books_). Hence, the transform list to generate the plural is:
-
-* a -> ă
-* t -> ț
-* e -> i
-
-Now if we label `p'arte` (_part_) with the same model, `F117`, we can find its plural form by applying the same transforms. The result is `p'ărți` (_parts_).
-
-Column | Description
------- | -----------
-`flag` | Not really used now, we used it while we were building the database to allow admins to flag models with problems.
 
 <a name="transform"/>
 
