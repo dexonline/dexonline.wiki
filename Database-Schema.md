@@ -42,7 +42,6 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Definition|Database-schema:-the-Definition-table]]
 * [[Entry|Database-schema:-the-Entry-table]]
-* [[EntryDefinition|Database-schema:-the-EntryDefinition-table]]
 * [[EntryLexeme|Database-schema:-the-EntryLexeme-table]]
 * [[InflectedForm|Database-schema:-the-InflectedForm-table]]
 * [[Inflection|Database-schema:-the-Inflection-table]]
@@ -55,7 +54,6 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
-* [[TreeEntry|Database-schema:-the-TreeEntry-table]]
 * [[Visual|Database-schema:-the-Visual-table]]
 * [[VisualTag|Database-schema:-the-VisualTag-table]]
 
