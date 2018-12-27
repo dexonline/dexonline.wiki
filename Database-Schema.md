@@ -1,6 +1,6 @@
 _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu traducerea, vă rugăm să ne contactați._
 
-`Note:` This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected.
+`Note:` Last updated December 2018. We explain in general how the data is stored and how the tables are connected, so this documentation should still be useful when it's slightly outdated.
 
 [![database schema][1]][2]
 
