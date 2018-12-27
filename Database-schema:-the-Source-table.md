@@ -1,5 +1,3 @@
-## The `Source` table
-
 A _Source_ is essentially a dictionary from which we import definitions.
 
 Column | Description
