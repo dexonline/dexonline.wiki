@@ -1,4 +1,4 @@
-For every model, this table shows the applicable inflections and the letter transformations needed to generate them.
+For every model, this table shows the applicable inflections and the letter transformations needed to generate the inflected forms.
 
 Column | Description
 ------ | -----------
