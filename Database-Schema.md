@@ -41,6 +41,7 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
+* [[TreeEntry|Database-schema:-the-TreeEntry-table]]
 * [[Visual|Database-schema:-the-Visual-table]]
 * [[VisualTag|Database-schema:-the-VisualTag-table]]
 
