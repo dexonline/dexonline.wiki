@@ -7,31 +7,6 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 [1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2-thumb.png
 [2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v2.png
 
-### Table of Contents
-[General concepts](#general)  
-[The Entry table](#entry)  
-[The EntryDefinition table](#entryDefinition)  
-[The EntryLexeme table](#entryLexeme)  
-[The Lexeme table](#lexeme)  
-[The Inflection table](#inflection)  
-[The InflectedForm table](#inflectedForm)  
-[The ModelType table](#modelType)  
-[The Model table](#model)  
-[The Transform table](#transform)  
-[The ModelDescription table](#modelDescription)  
-[The ParticipleModel table](#participleModel)  
-[The ConstraintMap table](#constraintMap)  
-[The Visual table](#visual)  
-[The VisualTag table](#visualTag)  
-[The OCRLot table](#ocrLot)  
-[The OCR table](#ocr)  
-[The Tree and TreeEntry tables](#tree)  
-[The Meaning table](#meaning)  
-[The Relation table](#relation)  
-[The Tag table](#tag)  
-
-<a name="general"/>
-
 ## General concepts
 
 The **entry** is the central point that coordinates other pieces of information related to definitions. For example, there will be an entry for _pâine_ (_bread_). There will be two entries for _broască_ since it has two meanings (_frog_ or _lock_). Entries don't have a lot of information of their own.
