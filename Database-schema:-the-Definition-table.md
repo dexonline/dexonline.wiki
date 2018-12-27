@@ -3,8 +3,8 @@ Any `Definition` belongs to a single `Source`.
 Column | Description
 ------ | -----------
 `id` | Unique numeric ID.
-`userId` | Matches [`User.id`](#the-user-table)
-`sourceId` | Matches [`Source.id`](#the-source-table)
+`userId` | Matches `User.id`
+`sourceId` | Matches `Source.id`
 `lexicon` | A bit of text extracted from the beginning of the definition. This is usually, though not always, equal to the term being defined. It is _not_ used for searching, but only for sorting definitions.
 `internalRep` | The actual text
 `status` | 0 = active <br> 1 = temporary (not yet reviewed) <br> 2 = deleted <br> 3 = hidden to non-admins
