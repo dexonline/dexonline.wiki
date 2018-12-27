@@ -139,14 +139,13 @@ A _Lexeme_ is essentially a word. Homonyms get separate lexemes each.
 Column | Description
 ------ | -----------
 __id__ | Unique numeric ID.
-__form__ | Base form of the word, including an (') for the accent. This makes it impractical for searches.
-__formNoAccent__ <br> __formUtf8General__ | These two have equal values, obtained from form by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
+__form__ | Base form of the word, including an apostrophe (`'`) for the accent. This makes it impractical for searches.
+__formNoAccent__ <br> __formUtf8General__ | These two have equal values, obtained from `form` by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
 __reverse__ | the reverse of _formNoAccent_. Only used in certain admin tools where we need suffix matching.
 __description__ | Generally used to distinguish among homonyms.
-__comment__ | Admins can add comments. All lexemes with non-empty comments are reported on the admin page and should be reviewed and fixed.
-__noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexemes for which form does not include an accent.
-__consistentAccent__ | _True_ if the combination of form and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
-__modelType__ <br> __modelNumber__ | The declension model for this lexeme
+__noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexemes for which `form` does not include an accent.
+__consistentAccent__ | _True_ if the combination of `form` and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
+__modelType__ <br> __modelNumber__ | The declension model for this lexeme. Note that `modelType` may be canonical (_A, F, M_ etc.) or non-canonical (_AN, MF, VT_ etc.). Specifically, in order to find the `Model` record for a lexeme, you should first look up the canonical model type using the `ModelType` table.
 __restriction__ | A set of case-sensitive letters indicating that this lexeme only generates a subset of the allowed word forms for the lexeme's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
 __apheresis__ | Indicates that this lexeme was created through _apheresis_, which is the disappearance of the first letter. For example the participle _înrudit_ (_akin_) can fuse with a previous word and become _-nrudit_. In this case, all its inflected forms also lose the initial _î_.
 __hasApheresis__ | Indicates that forms of this lexeme that begin with _î_ can also exist without the _î_. For the verb _a fi_ (_to be_), the popular forms _(eu) îs_ and _(el) îi_ become _-s_ and _-i_.
