@@ -36,49 +36,13 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[Model|Database-schema:-the-Model-table]]
 * [[ModelDescription|Database-schema:-the-ModelDescription-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
+* [[OCR|Database-schema:-the-OCR-table]]
+* [[OCRLot|Database-schema:-the-OCRLot-table]]
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
 * [[Visual|Database-schema:-the-Visual-table]]
 * [[VisualTag|Database-schema:-the-VisualTag-table]]
-
-<a name="ocrLot"/>
-
-## The `OCRLot` table
-
-Source: [OCRLot.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/OCRLot.php)
-
-Stores information about uploaded OCR batches.
-
-Column | Description
------- | -----------
-`id` | Unique numeric ID.
-`sourceId` | Source of the OCR data. Matches [`Source.id`](#the-source-table).
-`userId` | Person uploading the data. Matches [`User.id`](#the-user-table).
-`fileName` <br> `fileSize` | Information about the original file.
-`status` | Initially started, then updated to done if the upload completes normally.
-`startedAt` | Date/time at the beginning of the upload
-`lastModified` | Date/time upon completion.
-
-<a name="ocr"/>
-
-## The `OCR` table
-
-Source: [OCR.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/OCR.php)
-
-Stores definitions extracted from uploaded OCR batches.
-
-Column | Description
------- | -----------
-`id` | Unique numeric ID.
-`lotId` | OCR lot containing this record. Matches [`OCRLot.id`](#the-ocrlot-table).
-`sourceId` | Source of the OCR data (duplicates [`OCRLot.sourceId`](#the-ocrlot-table)).
-`userId` | Person uploading the data (duplicates [`OCRLot.userId`](#the-ocrlot-table)).
-`ocrText` | Definition text.
-`status` | Initially raw, updated to published when an editor picks it up.
-`editorId` | Editor user, either scheduled (when this field is preassigned) or occasional (when this field is NULL initially).
-`definitionId` | Corresponding definition ID (NULL if not yet ported).
-`dateAdded` <br> `dateModified` | timestamps for insert / last update.
 
 <a name="tree"/>
 
