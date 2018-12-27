@@ -1,4 +1,4 @@
-An [`Entry`] is a unit of meaning. It is a container for one or more lexemes, definitions, and meaning trees.
+An `Entry` is a unit of meaning. It is a container for one or more lexemes, definitions, and meaning trees.
 
 Column | Description
 ------ | -----------
