@@ -21,7 +21,21 @@ An entry may also contain **meaning trees.** The aim of a meaning tree is to com
 
 Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
 
-## Tables
+## Mapping tables
+
+Some tables link two other tables in a many-to-many relationship. These tables are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a tables named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class `Association.php`, which offers some magic methods.
+
+We use `EntryDefinition` to explain the common mechanism. Some tables can have additional fields, in which case they are also listed in the next section.
+
+Column | Description
+------ | -----------
+`id` | Unique numeric ID.
+`entryId` | Entry being mapped.
+`definitionId` | Definition being mapped.
+`entryRank` | Rank of this entry in the list of entries for this definition. This is important so that, if we edit a definition and associate it with 10 entries, the order of the entries is preserved when we save the page.
+`definitionRank` | Rank of this definition in the list of definitions for this entry. Same rationale as above.
+
+## Other tables
 
 The corresponding PHP classes are in the [phplib/models](https://github.com/dexonline/dexonline/tree/master/phplib/models) directory.
 
