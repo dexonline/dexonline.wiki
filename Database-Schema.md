@@ -1,6 +1,6 @@
 _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu traducerea, vă rugăm să ne contactați._
 
-__Note:__ This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected.
+`Note:` This documentation is by no means complete. Nor do we promise to keep it up to date as the schema evolves. However, we try to explain in general how the data is stored and how the tables are connected.
 
 [![database schema][1]][2]
 
@@ -34,10 +34,10 @@ An [`Entry`](#the-entry-table) is a unit of meaning. It is a container for one o
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID.
-__description__ | Free text, publicly visible.
-__structuristId__ <br> __structStatus__ | Owner of the structuring effort for this entry and progress status.
-__adult__ | True if the entry deals with topics unsuitable for children. Used to hide ads on affected pages.
+`id` | Unique numeric ID.
+`description` | Free text, publicly visible.
+`structuristId` <br> `structStatus` | Owner of the structuring effort for this entry and progress status.
+`adult` | True if the entry deals with topics unsuitable for children. Used to hide ads on affected pages.
 
 <a name="entryDefinition"/>
 
@@ -65,24 +65,24 @@ A _Lexeme_ is essentially a word. Homonyms get separate lexemes each.
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID.
-__form__ | Base form of the word, including an apostrophe (`'`) for the accent. This makes it impractical for searches.
-__formNoAccent__ <br> __formUtf8General__ | These two have equal values, obtained from `form` by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
-__reverse__ | the reverse of _formNoAccent_. Only used in certain admin tools where we need suffix matching.
-__description__ | Generally used to distinguish among homonyms.
-__noAccent__ | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexemes for which `form` does not include an accent.
-__consistentAccent__ | _True_ if the combination of `form` and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
-__modelType__ <br> __modelNumber__ | The declension model for this lexeme. Note that `modelType` may be canonical (_A, F, M_ etc.) or non-canonical (_AN, MF, VT_ etc.). Specifically, in order to find the `Model` record for a lexeme, you should first look up the canonical model type using the `ModelType` table.
-__restriction__ | A set of case-sensitive letters ([documented here](https://wiki.dexonline.ro/wiki/Ghid_pentru_structurare#Pagina_de_editare_a_lexemului)) indicating that this lexeme only generates a subset of the allowed word forms for the lexeme's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
-__compound__ | True for compound lexemes like _Steaua Polară_ (_The North Star_). See the `Fragment` table for details.
-__staleParadigm__ | True for lexemes whose model definition has changed. There is an admin report listing lexemes with stale paradigms. This system allows us to edit models with tens of thousands of lexemes without having to regenerate all the paradigms on the spot.
-__notes__ | A publicly visible explanation for how the declension model was chosen ([example](https://dexonline.ro/definitie/azbociment/paradigma)).
-__hasApheresis__ | Indicates that forms of this lexeme that begin with _î_ can also exist without the _î_. For the verb _a fi_ (_to be_), the popular forms _(eu) îs_ and _(el) îi_ become _-s_ and _-i_.
-__hasApocope__ | Indicates that certain forms of this lexeme may lose their final letter, for example _copilu-_ for _copilul_ (_the child_). This omission is called an _apocope_.
-__frequency__ | Relative frequency of the lexeme, normalized from 0 to 1. This was computed a long time ago, using dexonline's definition bodies, and is not very reliable.
-__hyphenations__ | Comma-separated list of the lexeme's hyphenations. Can be empty.
-__pronunciations__ | Comma-separated list of the lexeme's pronunciations. Can be empty.
-__stopWord__ | True for stop words which should be excluded from full-text searches. These include prepositions, articles and other secondary parts of speech. This greatly reduces the size of the full-text index table.
+`id` | Unique numeric ID.
+`form` | Base form of the word, including an apostrophe (`'`) for the accent. This makes it impractical for searches.
+`formNoAccent` <br> `formUtf8General` | These two have equal values, obtained from `form` by removing the accent. The fields have different collates (`utf8_romanian_ci` and `utf8_general_ci`, respectively). The former is used for searches including diacritics, the latter is used for searches without diacritics, because in `utf8_general_ci` ă = â = a, ș = s and so on.
+`reverse` | the reverse of _formNoAccent_. Only used in certain admin tools where we need suffix matching.
+`description` | Generally used to distinguish among homonyms.
+`noAccent` | If _true_, indicates that this lexeme does not need an accent. Otherwise, a report on the admin page shows all the lexemes for which `form` does not include an accent.
+`consistentAccent` | _True_ if the combination of `form` and `noAccent` is consistent. This field is automatically set by the system and is outside the user's control.
+`modelType` <br> `modelNumber` | The declension model for this lexeme. Note that `modelType` may be canonical (_A, F, M_ etc.) or non-canonical (_AN, MF, VT_ etc.). Specifically, in order to find the `Model` record for a lexeme, you should first look up the canonical model type using the `ModelType` table.
+`restriction` | A set of case-sensitive letters ([documented here](https://wiki.dexonline.ro/wiki/Ghid_pentru_structurare#Pagina_de_editare_a_lexemului)) indicating that this lexeme only generates a subset of the allowed word forms for the lexeme's model. To see which restrictions allow which forms, use the ConstraintMap table. For example, the verb a ploua (to rain) only allows third person singular form, hence the restriction I.
+`compound` | True for compound lexemes like _Steaua Polară_ (_The North Star_). See the `Fragment` table for details.
+`staleParadigm` | True for lexemes whose model definition has changed. There is an admin report listing lexemes with stale paradigms. This system allows us to edit models with tens of thousands of lexemes without having to regenerate all the paradigms on the spot.
+`notes` | A publicly visible explanation for how the declension model was chosen ([example](https://dexonline.ro/definitie/azbociment/paradigma)).
+`hasApheresis` | Indicates that forms of this lexeme that begin with _î_ can also exist without the _î_. For the verb _a fi_ (_to be_), the popular forms _(eu) îs_ and _(el) îi_ become _-s_ and _-i_.
+`hasApocope` | Indicates that certain forms of this lexeme may lose their final letter, for example _copilu-_ for _copilul_ (_the child_). This omission is called an _apocope_.
+`frequency` | Relative frequency of the lexeme, normalized from 0 to 1. This was computed a long time ago, using dexonline's definition bodies, and is not very reliable.
+`hyphenations` | Comma-separated list of the lexeme's hyphenations. Can be empty.
+`pronunciations` | Comma-separated list of the lexeme's pronunciations. Can be empty.
+`stopWord` | True for stop words which should be excluded from full-text searches. These include prepositions, articles and other secondary parts of speech. This greatly reduces the size of the full-text index table.
 
 <a name="inflection"/>
 
@@ -94,7 +94,7 @@ This is an unstructured list of all the possible inflected forms in Romanian, fo
 
 Column | Description
 ------ | -----------
-__modelType__ | For simplicity, each inflection is only used with one part of speech as indicated here.
+`modelType` | For simplicity, each inflection is only used with one part of speech as indicated here.
 
 <a name="inflectedForm"/>
 
@@ -106,16 +106,16 @@ This stores all the inflected forms for all the lexemes. All these forms are gen
 
 Column | Description
 ------ | -----------
-__form__ | The form, including an (') for the accent
-__formNoAccent__ <br> __formUtf8General__ | Obtained from form by removing the apostrophe. Same rationale as for [`Lexeme.formNoAccent`](#the-lexeme-table) and [`Lexeme.formUtf8General`](#the-lexeme-table).
-__lexemeId__ | Matches [`Lexeme.id`](#the-lexeme-table)
-__inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
-__variant__ | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
-__recommended__ | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
-__apheresis__ | true if this form was generated through apheresis (has lost the initial letter).
-__apocope__ | true if this form was generated through apocope (has lost the final letter).
+`form` | The form, including an (') for the accent
+`formNoAccent` <br> `formUtf8General` | Obtained from form by removing the apostrophe. Same rationale as for [`Lexeme.formNoAccent`](#the-lexeme-table) and [`Lexeme.formUtf8General`](#the-lexeme-table).
+`lexemeId` | Matches [`Lexeme.id`](#the-lexeme-table)
+`inflectionId` | Matches [`Inflection.id`](#the-inflection-table)
+`variant` | 0-based counter for situations where multiple forms are accepted for the same inflection (e.g. `cântaserăm` / `cântasem`, both accepted for the past perfect, plural, 1st person).
+`recommended` | true if the form is still in use in current speech. This corresponds to `ModelDescription.recommended`, but is cached on every `InflectedForm` for speed.
+`apheresis` | true if this form was generated through apheresis (has lost the initial letter).
+`apocope` | true if this form was generated through apocope (has lost the final letter).
 
-__Example:__ Here is a SQL query that lists the paradigm for "știucă":
+`Example:` Here is a SQL query that lists the paradigm for "știucă":
 
 ```sql
 select f.form, i.description, f.variant
@@ -136,7 +136,7 @@ The model types roughly correspond to parts of speech. One interesting model typ
 
 Column | Description
 ------ | -----------
-__canonical__ | Some model types have "dependants". For example A (adjective) generates the same set of forms as MF (nouns with both masculine and feminine forms, like "constructor"). We only store information about A (the canonical model).
+`canonical` | Some model types have "dependants". For example A (adjective) generates the same set of forms as MF (nouns with both masculine and feminine forms, like "constructor"). We only store information about A (the canonical model).
 
 <a name="model"/>
 
@@ -146,7 +146,7 @@ Source: [FlexModel.php](https://github.com/dexonline/dexonline/blob/master/phpli
 
 This is the core of the inflection generator. The way we generate the inflected forms of each word is to group words into models. All the words having the same model are declensed the same way (in terms of letter transformations). Some models have thousands of words, while some models only have one word (these are basically exceptions). For every model we chose an exponent word and we enumerated its inflected forms explicitly. Then we extracted a set of "transformations" that transform the base form in each inflected form. To generate the paradigm of another lexeme with the same model, we apply the same transforms.
 
-__Example:__ Model `F117` has the exponent `c'arte` (_book_). The plural of `c'arte` is `c'ărți` (_books_). Hence, the transform list to generate the plural is:
+`Example:` Model `F117` has the exponent `c'arte` (_book_). The plural of `c'arte` is `c'ărți` (_books_). Hence, the transform list to generate the plural is:
 
 * a -> ă
 * t -> ț
@@ -156,7 +156,7 @@ Now if we label `p'arte` (_part_) with the same model, `F117`, we can find its p
 
 Column | Description
 ------ | -----------
-__flag__ | Not really used now, we used it while we were building the database to allow admins to flag models with problems.
+`flag` | Not really used now, we used it while we were building the database to allow admins to flag models with problems.
 
 <a name="transform"/>
 
@@ -176,18 +176,18 @@ For every model, this table lists the acceptable inflections and the way to gene
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID
-__modelId__ | Matches [`Model.id`](#the-model-table)
-__inflectionId__ | Matches [`Inflection.id`](#the-inflection-table)
-__variant__ | 0-based counter where multiple variants are allowed for the same `inflectionId`. Matches [`InflectedForm.variant`](#the-inflectedform-table).
-__applOrder__ | When multiple letter transformations are necessary to obtain the inflected form from the base form, the order in which we apply the transforms is important, hence this field (0-based).
-__recommended__ | true if the resulting inflected form is still in use in current speech.
-__apocope__ | true if lexemes of this model can lose the final letter for this inflected form.
-__transformId__ | Matches [`Transform.id`](#the-transform-table).
-__accentShift__ | Indicates where the accent falls in the inflected form: <br> 100 - Unknown accent shift. We don't know where the accent falls, because when we initially enumerated the paradigm for this model, either the base form or the inflected form did not include an accent. <br> 101 - No accent shift. The accent falls in the exact same place as it did in the base form. This indicates that the base form and the inflected form are identical up to, and including, the accented vowel. <br> other numbers - The accent falls on this vowel, counting from the right, 1-based.
-__vowel__ | Sometimes, due to morphological phenomena, the vowel at the position indicated by `accentShift` is not the correct vowel to bear accent. So in the model's exponent, the accented vowel may be the 3rd from the right, but in other lexemes of the same model, the accented vowel could be the 4th or 2nd from the right, due mainly to diphthongs. If the vowel at position `accentShift` differs from vowel, look one letter to the left or right for vowel and put the accent on it.
+`id` | Unique numeric ID
+`modelId` | Matches [`Model.id`](#the-model-table)
+`inflectionId` | Matches [`Inflection.id`](#the-inflection-table)
+`variant` | 0-based counter where multiple variants are allowed for the same `inflectionId`. Matches [`InflectedForm.variant`](#the-inflectedform-table).
+`applOrder` | When multiple letter transformations are necessary to obtain the inflected form from the base form, the order in which we apply the transforms is important, hence this field (0-based).
+`recommended` | true if the resulting inflected form is still in use in current speech.
+`apocope` | true if lexemes of this model can lose the final letter for this inflected form.
+`transformId` | Matches [`Transform.id`](#the-transform-table).
+`accentShift` | Indicates where the accent falls in the inflected form: <br> 100 - Unknown accent shift. We don't know where the accent falls, because when we initially enumerated the paradigm for this model, either the base form or the inflected form did not include an accent. <br> 101 - No accent shift. The accent falls in the exact same place as it did in the base form. This indicates that the base form and the inflected form are identical up to, and including, the accented vowel. <br> other numbers - The accent falls on this vowel, counting from the right, 1-based.
+`vowel` | Sometimes, due to morphological phenomena, the vowel at the position indicated by `accentShift` is not the correct vowel to bear accent. So in the model's exponent, the accented vowel may be the 3rd from the right, but in other lexemes of the same model, the accented vowel could be the 4th or 2nd from the right, due mainly to diphthongs. If the vowel at position `accentShift` differs from vowel, look one letter to the left or right for vowel and put the accent on it.
 
-__Example:__ Here is how to find the paradigm for `c'arte`, the exponent for `F117`:
+`Example:` Here is how to find the paradigm for `c'arte`, the exponent for `F117`:
 
 ```sql
 select exponent, Inflection.description, variant, applOrder,
@@ -211,9 +211,9 @@ Lexemes labeled with the `model_type = VT` are transitive verbs and their partic
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID
-__verbModel__ | The number _(not ID!)_ of the verb model. An entry in Model is guaranteed to exist with type V and number verbModel.
-__adjectiveModel__ | The number (not ID!) of the adjective model. An entry in Model is guaranteed to exist with type A and number adjectiveModel.
+`id` | Unique numeric ID
+`verbModel` | The number _(not ID!)_ of the verb model. An entry in Model is guaranteed to exist with type V and number verbModel.
+`adjectiveModel` | The number (not ID!) of the adjective model. An entry in Model is guaranteed to exist with type A and number adjectiveModel.
 
 <a name="constraintMap"/>
 
@@ -258,13 +258,13 @@ Contains information about definition images. Images are stored on the static se
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID.
-__path__ | Image path relative to visual folder.
-__width__ | Image width.
-__height__ | Image height.
-__entryId__ | The entry to which the image corresponds.
-__userId__ | The ID of the user that has uploaded the image.
-__revised__ | A boolean value to show whether the image has been tagged. If true, then it is ready for display on the corresponding lexeme definition page.
+`id` | Unique numeric ID.
+`path` | Image path relative to visual folder.
+`width` | Image width.
+`height` | Image height.
+`entryId` | The entry to which the image corresponds.
+`userId` | The ID of the user that has uploaded the image.
+`revised` | A boolean value to show whether the image has been tagged. If true, then it is ready for display on the corresponding lexeme definition page.
 
 <a name="visualTag"/>
 
@@ -276,14 +276,14 @@ Contains information needed to draw a tag on the canvas element. This informatio
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID
-__imageId__ | The image on which the tags will be drawn.
-__entryId__ | The ID of the entry that corresponds to this tag.
-__label__ | The display value of the tag.
-__textXCoord__ | The X coordinate for the centre of the tag text.
-__textYCoord__ | The Y coordinate for the centre of the tag text.
-__imgXCoord__ | The X coordinate for the spot where the tag indicates.
-__imgYCoord__ | The Y coordinate for the spot where the tag indicates.
+`id` | Unique numeric ID
+`imageId` | The image on which the tags will be drawn.
+`entryId` | The ID of the entry that corresponds to this tag.
+`label` | The display value of the tag.
+`textXCoord` | The X coordinate for the centre of the tag text.
+`textYCoord` | The Y coordinate for the centre of the tag text.
+`imgXCoord` | The X coordinate for the spot where the tag indicates.
+`imgYCoord` | The Y coordinate for the spot where the tag indicates.
 
 <a name="ocrLot"/>
 
@@ -295,13 +295,13 @@ Stores information about uploaded OCR batches.
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID.
-__sourceId__ | Source of the OCR data. Matches [`Source.id`](#the-source-table).
-__userId__ | Person uploading the data. Matches [`User.id`](#the-user-table).
-__fileName__ <br> __fileSize__ | Information about the original file.
-__status__ | Initially started, then updated to done if the upload completes normally.
-__startedAt__ | Date/time at the beginning of the upload
-__lastModified__ | Date/time upon completion.
+`id` | Unique numeric ID.
+`sourceId` | Source of the OCR data. Matches [`Source.id`](#the-source-table).
+`userId` | Person uploading the data. Matches [`User.id`](#the-user-table).
+`fileName` <br> `fileSize` | Information about the original file.
+`status` | Initially started, then updated to done if the upload completes normally.
+`startedAt` | Date/time at the beginning of the upload
+`lastModified` | Date/time upon completion.
 
 <a name="ocr"/>
 
@@ -313,15 +313,15 @@ Stores definitions extracted from uploaded OCR batches.
 
 Column | Description
 ------ | -----------
-__id__ | Unique numeric ID.
-__lotId__ | OCR lot containing this record. Matches [`OCRLot.id`](#the-ocrlot-table).
-__sourceId__ | Source of the OCR data (duplicates [`OCRLot.sourceId`](#the-ocrlot-table)).
-__userId__ | Person uploading the data (duplicates [`OCRLot.userId`](#the-ocrlot-table)).
-__ocrText__ | Definition text.
-__status__ | Initially raw, updated to published when an editor picks it up.
-__editorId__ | Editor user, either scheduled (when this field is preassigned) or occasional (when this field is NULL initially).
-__definitionId__ | Corresponding definition ID (NULL if not yet ported).
-__dateAdded__ <br> __dateModified__ | timestamps for insert / last update.
+`id` | Unique numeric ID.
+`lotId` | OCR lot containing this record. Matches [`OCRLot.id`](#the-ocrlot-table).
+`sourceId` | Source of the OCR data (duplicates [`OCRLot.sourceId`](#the-ocrlot-table)).
+`userId` | Person uploading the data (duplicates [`OCRLot.userId`](#the-ocrlot-table)).
+`ocrText` | Definition text.
+`status` | Initially raw, updated to published when an editor picks it up.
+`editorId` | Editor user, either scheduled (when this field is preassigned) or occasional (when this field is NULL initially).
+`definitionId` | Corresponding definition ID (NULL if not yet ported).
+`dateAdded` <br> `dateModified` | timestamps for insert / last update.
 
 <a name="tree"/>
 
@@ -333,7 +333,7 @@ _Entries_ are in a many-to-many relationship to _Trees_. _Trees_ are containers 
 
 Column | Description
 ------ | -----------
-__status__ | to prevent accidental data loss, trees are never deleted. They can only be marked as hidden.
+`status` | to prevent accidental data loss, trees are never deleted. They can only be marked as hidden.
 
 <a name="meaning"/>
 
@@ -345,11 +345,11 @@ Meanings are hierarchical: there are main meanings which can have secondary mean
 
 Column | Description
 ------ | -----------
-__parentId__ | The ID of the parent meaning in the tree. 0 or NULL means that this meaning is a root.
-__displayOrder__ | Display order of meanings within a tree. The order is computed across all the levels.
-__breadcrumb__ | Human-readable breadcrumbs, e.g. 1, 1.1, 1.2, 1.2.1, ...
-__userId__ | User adding the meaning.
-__treeId__ | Tree to which the meaning belongs.
+`parentId` | The ID of the parent meaning in the tree. 0 or NULL means that this meaning is a root.
+`displayOrder` | Display order of meanings within a tree. The order is computed across all the levels.
+`breadcrumb` | Human-readable breadcrumbs, e.g. 1, 1.1, 1.2, 1.2.1, ...
+`userId` | User adding the meaning.
+`treeId` | Tree to which the meaning belongs.
 
 <a name="relation"/>
 
@@ -369,5 +369,4 @@ Tags are little bits of information like `regional`, `ironic` or `obscene`. Tags
 
 Column | Description
 ------ | -----------
-__parentId__ | ID of the parent tag. Tags are hierarchical.
-
+`parentId` | ID of the parent tag. Tags are hierarchical.
