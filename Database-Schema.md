@@ -9,8 +9,6 @@ __Note:__ This documentation is by no means complete. Nor do we promise to keep 
 
 ### Table of Contents
 [General concepts](#general)  
-[The Source table](#source)  
-[The Definition table](#definition)  
 [The Entry table](#entry)  
 [The EntryDefinition table](#entryDefinition)  
 [The EntryLexeme table](#entryLexeme)  
@@ -49,27 +47,7 @@ An entry may also contain **meaning trees.** The aim of a meaning tree is to com
 Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
 
 * [[Database-schema:-the-Source-table]]
-
-
-<a name="definition"/>
-
-## The `Definition` table
-
-Source: [Definition.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Definition.php)
-
-Any [`Definition`](#the-definition-table) belongs to a single [`Source`](#the-source-table).
-
-Column | Description
------- | -----------
-__id__ | Unique numeric ID.
-__userId__ | Matches [`User.id`](#the-user-table)
-__sourceId__ | Matches [`Source.id`](#the-source-table)
-__lexicon__ | A bit of text extracted from the beginning of the definition. This is usually, though not always, equal to the term being defined. It is _not_ used for searching, but only for sorting definitions.
-__internalRep__ | The actual text
-__status__ | 0 = active <br> 1 = temporary (not yet reviewed) <br> 2 = deleted <br> 3 = hidden to non-admins
-__hasAmbiguousAbbreviations__ | True if the definition contains bits of text which could be either a word in itself or an abbreviation. For example, _lat_ means _wide_, but _lat._ could be an abbreviation for _Latin_. Typically, editors can fix this by properly delimiting text as `#lat.#` for abbreviations or `##lat.##` for regular words.
-__structured__ | True if a structurist has processed this definition and extracted its meanings into a meaning tree.
-__volume__ <br> __page__ | Position in the original edition. Useful when we have page images to show.
+* [[Database-schema:-the-Definition-table]]
 
 <a name="entry"/>
 
