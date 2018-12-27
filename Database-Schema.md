@@ -53,28 +53,10 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[OCR|Database-schema:-the-OCR-table]]
 * [[OCRLot|Database-schema:-the-OCRLot-table]]
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
+* [[Relation|Database-schema:-the-Relation-table]]
 * [[Source|Database-schema:-the-Source-table]]
+* [[Tag|Database-schema:-the-Tag-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
 * [[Tree|Database-schema:-the-Tree-table]]
 * [[Visual|Database-schema:-the-Visual-table]]
 * [[VisualTag|Database-schema:-the-VisualTag-table]]
-
-<a name="relation"/>
-
-## The `Relation` table
-
-Source: [Relation.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Relation.php)
-
-_Relations_ connect _Meanings_ to _Trees_. There are currently four types of relations: synonyms, antonyms, diminutives and augmentatives.
-
-<a name="tag"/>
-
-## The `Tag` table
-
-Source: [Tag.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Tag.php)
-
-Tags are little bits of information like `regional`, `ironic` or `obscene`. Tags can be attached to meanings, lexemes and definitions (via the `MeaningTag`, `LexemeTag` and `DefinitionTag` tables, respectively).
-
-Column | Description
------- | -----------
-`parentId` | ID of the parent tag. Tags are hierarchical.
