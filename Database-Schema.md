@@ -35,14 +35,7 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[Model|Database-schema:-the-Model-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
 * [[Source|Database-schema:-the-Source-table]]
-
-<a name="transform"/>
-
-## The `Transform` table
-
-Source: [Transform.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Transform.php)
-
-Transforms are essentially (from -> to) pairs. Each of the three transforms in the example above has an entry in this table.
+* [[Transform|Database-schema:-the-Transform-table]]
 
 <a name="modelDescription"/>
 
