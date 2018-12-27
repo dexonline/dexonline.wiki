@@ -23,7 +23,7 @@ Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for
 
 ## Mapping tables
 
-Some tables link two other tables in a many-to-many relationship. These tables are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a tables named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class `Association.php`, which offers some magic methods.
+Some tables link two other tables in a many-to-many relationship. These tables are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a tables named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class [`Association.php`](https://github.com/dexonline/dexonline/blob/master/phplib/models/Association.php), which offers some magic methods.
 
 We use `EntryDefinition` to explain the common mechanism. Some tables can have additional fields, in which case they are also listed in the next section.
 
@@ -32,7 +32,7 @@ Column | Description
 `id` | Unique numeric ID.
 `entryId` | Entry being mapped.
 `definitionId` | Definition being mapped.
-`entryRank` | Rank of this entry in the list of entries for this definition. This is important so that, if we edit a definition and associate it with 10 entries, the order of the entries is preserved when we save the page.
+`entryRank` | Rank of this entry in the list of entries for this definition. This is important so that, if we edit a definition and associate it with several entries, the order of the entries is preserved when we save the page.
 `definitionRank` | Rank of this definition in the list of definitions for this entry. Same rationale as above.
 
 ## Other tables
@@ -46,6 +46,7 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[InflectedForm|Database-schema:-the-InflectedForm-table]]
 * [[Inflection|Database-schema:-the-Inflection-table]]
 * [[Lexeme|Database-schema:-the-Lexeme-table]]
+* [[Meaning|Database-schema:-the-Meaning-table]]
 * [[Model|Database-schema:-the-Model-table]]
 * [[ModelDescription|Database-schema:-the-ModelDescription-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
@@ -54,36 +55,9 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Transform|Database-schema:-the-Transform-table]]
+* [[Tree|Database-schema:-the-Tree-table]]
 * [[Visual|Database-schema:-the-Visual-table]]
 * [[VisualTag|Database-schema:-the-VisualTag-table]]
-
-<a name="tree"/>
-
-## The `Tree` and `TreeEntry` tables
-
-Source: [Tree.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Tree.php) and [TreeEntry.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/TreeEntry.php)
-
-_Entries_ are in a many-to-many relationship to _Trees_. _Trees_ are containers for meaning hierarchies (see the _Meaning_ table).
-
-Column | Description
------- | -----------
-`status` | to prevent accidental data loss, trees are never deleted. They can only be marked as hidden.
-
-<a name="meaning"/>
-
-## The `Meaning` table
-
-Source: [Meaning.php](https://github.com/dexonline/dexonline/blob/master/phplib/models/Meaning.php)
-
-Meanings are hierarchical: there are main meanings which can have secondary meanings.
-
-Column | Description
------- | -----------
-`parentId` | The ID of the parent meaning in the tree. 0 or NULL means that this meaning is a root.
-`displayOrder` | Display order of meanings within a tree. The order is computed across all the levels.
-`breadcrumb` | Human-readable breadcrumbs, e.g. 1, 1.1, 1.2, 1.2.1, ...
-`userId` | User adding the meaning.
-`treeId` | Tree to which the meaning belongs.
 
 <a name="relation"/>
 
