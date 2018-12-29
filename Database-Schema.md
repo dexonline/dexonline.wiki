@@ -47,6 +47,8 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Cookie|Database-schema:-the-Cookie-table]]
 * [[Definition|Database-schema:-the-Definition-table]]
+* [[DefinitionSimple|Database-schema:-the-DefinitionSimple-table]]
+* [[DefinitionVersion|Database-schema:-the-DefinitionVersion-table]]
 * [[Entry|Database-schema:-the-Entry-table]]
 * [[EntryLexeme|Database-schema:-the-EntryLexeme-table]]
 * [[InflectedForm|Database-schema:-the-InflectedForm-table]]
