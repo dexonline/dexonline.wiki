@@ -41,6 +41,8 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 
 * [[AccuracyProject|Database-schema:-the-AccuracyProject-table]]
 * [[AccuracyRecord|Database-schema:-the-AccuracyRecord-table]]
+* [[AdsClick|Database-schema:-the-AdsClick-table]]
+* [[AdsLink|Database-schema:-the-AdsLink-table]]
 * [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Definition|Database-schema:-the-Definition-table]]
 * [[Entry|Database-schema:-the-Entry-table]]
