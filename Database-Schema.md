@@ -23,7 +23,7 @@ Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for
 
 ## Mapping tables
 
-Some tables link two other tables in a many-to-many relationship. These tables are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a tables named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class [`Association.php`](https://github.com/dexonline/dexonline/blob/master/phplib/models/Association.php), which offers some magic methods.
+Some tables link two other tables in a many-to-many relationship. These are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a table named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class [`Association.php`](https://github.com/dexonline/dexonline/blob/master/phplib/models/Association.php), which offers some magic methods.
 
 We use `EntryDefinition` to explain the common mechanism. Some tables can have additional fields, in which case they are also listed in the next section.
 
