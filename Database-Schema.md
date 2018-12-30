@@ -90,5 +90,6 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[WikiArticle|Database-schema:-the-WikiArticle-table]]
 * [[WikiKeyword|Database-schema:-the-WikiKeyword-table]]
 * [[WordOfTheDay|Database-schema:-the-WordOfTheDay-table]]
+* [[WordOfTheMonth|Database-schema:-the-WordOfTheMonth-table]]
 * [[WotdArtist|Database-schema:-the-WotdArtist-table]]
 * [[WotdAssignment|Database-schema:-the-WotdAssignment-table]]
