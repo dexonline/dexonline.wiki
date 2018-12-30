@@ -67,6 +67,8 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[ObjectTag|Database-schema:-the-ObjectTag-table]]
 * [[OCR|Database-schema:-the-OCR-table]]
 * [[OCRLot|Database-schema:-the-OCRLot-table]]
+* [[OrthographicReforms|Database-schema:-the-OrthographicReforms-table]]
+* [[PageIndex|Database-schema:-the-PageIndex-table]]
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
 * [[Relation|Database-schema:-the-Relation-table]]
 * [[Source|Database-schema:-the-Source-table]]
