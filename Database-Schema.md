@@ -1,6 +1,6 @@
 _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu traducerea, vă rugăm să ne contactați._
 
-__Note:__ Last updated December 2018. We explain the general purpose of each tables and the connections between them, so this documentation should still be useful when it's slightly outdated.
+__Note:__ Last updated December 2018. We explain the general purpose of each table and the connections between tables, so this documentation should still be useful when it's slightly outdated.
 
 [![database schema][1]][2]
 
