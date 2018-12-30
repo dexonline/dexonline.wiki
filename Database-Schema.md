@@ -70,6 +70,8 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[OrthographicReforms|Database-schema:-the-OrthographicReforms-table]]
 * [[PageIndex|Database-schema:-the-PageIndex-table]]
 * [[ParticipleModel|Database-schema:-the-ParticipleModel-table]]
+* [[PasswordToken|Database-schema:-the-PasswordToken-table]]
+* [[RandomWord|Database-schema:-the-RandomWord-table]]
 * [[Relation|Database-schema:-the-Relation-table]]
 * [[Source|Database-schema:-the-Source-table]]
 * [[Tag|Database-schema:-the-Tag-table]]
