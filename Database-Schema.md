@@ -51,6 +51,8 @@ The corresponding PHP classes are in the [phplib/models](https://github.com/dexo
 * [[DefinitionVersion|Database-schema:-the-DefinitionVersion-table]]
 * [[Entry|Database-schema:-the-Entry-table]]
 * [[EntryLexeme|Database-schema:-the-EntryLexeme-table]]
+* [[Fragment|Database-schema:-the-Fragment-table]]
+* [[FullTextIndex|Database-schema:-the-FullTextIndex-table]]
 * [[InflectedForm|Database-schema:-the-InflectedForm-table]]
 * [[Inflection|Database-schema:-the-Inflection-table]]
 * [[Lexeme|Database-schema:-the-Lexeme-table]]
