@@ -11,6 +11,7 @@ Column | Description
 `year` | The publication year(s)
 `type` | One of unofficial, specialized, official and hidden. Affects definition sort order and visibility.
 `sourceTypeId` | Matches `SourceType.id`. Currently unused.
+`reformId` | Matches `OrthographicReforms.id`.
 `link` | URL to archive of PDF files, extracted page images etc.
 `courtesyLink` <br> `courtesyText` | Matches `AdsLink.skey` if we agreed to make the source text after each definition point to the author's website.
 `canContribute` <br> `canModerate` <br> `canDistribute` | Flags that dictate the permissions on the source in regards to contributing to it, moderating it, and [distribution](https://dexonline.ro/licenta).
