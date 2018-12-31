@@ -2,11 +2,6 @@ _Această pagină este în limba engleză. Dacă aveți nevoie de ajutor cu trad
 
 __Note:__ Last updated December 2018. We explain the general purpose of each table and the connections between tables, so this documentation should still be useful when it's slightly outdated.
 
-[![database schema][1]][2]
-
-[1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v2-thumb.png
-[2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v2.png
-
 ## General concepts
 
 The **entry** is the central point that coordinates other pieces of information related to definitions. For example, there will be an entry for _pâine_ (_bread_). There will be two entries for _broască_ since it has two meanings (_frog_ or _lock_). Entries don't have a lot of information of their own.
@@ -20,6 +15,15 @@ The lexeme mostly holds morphological information (the conjugations / declension
 An entry may also contain **meaning trees.** The aim of a meaning tree is to compare and summarize all the definitions for an entry, which are often redundant and, on occasion, conflicting. We have about 20,000 published meaning trees as of December 2ConstraintMap018. You can see them in the _sinteză_ (_synthesis_) tab where available, for example [veni](https://dexonline.ro/definitie/veni/sinteza) or [urs](https://dexonline.ro/definitie/urs/sinteza).
 
 Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for zero or more `Meaning` objects. Trees are mapped many-to-many to entries (via the `TreeEntry` table). The case where we need to associate the same tree with multiple entries is rare, but it does happen.
+
+## Core diagram
+
+The core business of dexonline (searches and results) revolves around these tables and mappings.
+
+[![database schema][1]][2]
+
+[1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v3-thumb.png
+[2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v3.png
 
 ## Mapping tables
 
