@@ -21,7 +21,6 @@ Meaning trees are hierarchical, thus the `Tree` object is just a placeholder for
 The core business of dexonline (searches and results) revolves around these tables and mappings.
 
 [![database schema][1]][2]
-
 [1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v3-thumb.png
 [2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v3.png
 
