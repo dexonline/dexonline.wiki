@@ -5,8 +5,7 @@ Any `Definition` belongs to a single `Source`.
 Column | Description
 ------ | -----------
 `id` | Unique numeric ID.
-`definitionId` | Definition from which this chunk was extracted.
+`lexicon` | Word being defined.
 `definition` | Definition text.
-`pos` | Part of speech
 `millShown` | Number of times this `DefinitionSimple` was shown in a Word Mill game.
 `millGuessed` | Number of times this `DefinitionSimple` was guessed correctly in a Word Mill game.
