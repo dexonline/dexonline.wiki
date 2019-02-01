@@ -77,12 +77,12 @@ cd dexonline
 tools/setup.sh
 ```
 
-Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va genera un fișier de configurare `dex.conf` pe baza modelului `dex.conf.sample`.
+Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va genera un fișier de configurare `phplib/Config.php` pe baza modelului `phplib/Config.php.sample`.
 
-Două lucruri avem de modificat în `dex.conf`:
+Două lucruri avem de modificat în `phplib/Config.php`:
 
-1. Punem `database = mysql://root:root@localhost/dexonline`
-2. `developmentMode = 1` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
+1. Punem `DATABASE = mysql://user:password@host/DBname`, dacă doriți alte valori decît cele implicite (root@localhost, fără parolă, baza de date dexonline).
+2. Verificăm că `DEVELOPMENT_MODE = true` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
 
 #### Migrarea bazei de date
 
