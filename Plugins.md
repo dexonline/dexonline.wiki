@@ -8,15 +8,22 @@ To write a new plugin, follow the steps below.
 
 ### Enable the plugin
 
-Plugins are declared in `dex.conf` in the `[plugins]` section:
+Plugins are declared in `phplib/Config.php` in the `PLUGINS` constant. This is an array mapping the class name to its additional options, for example:
 
-```ini
-[plugins]
+```php
+const PLUGINS = [
+  'CallToAction' => [
+    'template' => '2017-02-01.tpl'
+  ],
+  'Spoof' => [
+    'normalize' => true,
+    'words' => [
+      'rege' => 'regină',
+    ],
+  ],
+  'Typewriter' => [],
+];
 
-; array of class names, each one residing in phplib/plugins and implementing a plugin
-plugin[] = Spoof
-plugin[] = CallToAction
-plugin[] = Typewriter
 ```
 
 Each plugin may have its own config variables. Please put them in the same section, `[plugins]`.
@@ -51,6 +58,6 @@ Plugins are notified at various points during the code flow and invited to modif
 
 Before this plugin mechanism existed, every occasional prank was intertwined in the normal page logic. For example, the Spoof plugin had 30 lines of code sprinkled throughout `search.php`. This made the actual search algorithm harder to follow.
 
-Instead, we allow plugins to register themselves as listeners (by declaring them in `dex.conf`). Then, at certain points in the PHP code and Smarty templates, we call certain methods and invite plugins to output their own code. For example, in the `<head>` tag we call each plugin's `htmlHead()` method, at which point they may choose to include fonts.
+Instead, we allow plugins to register themselves as listeners (by declaring them in `phplib/Config.php`). Then, at certain points in the PHP code and Smarty templates, we call certain methods and invite plugins to output their own code. For example, in the `<head>` tag we call each plugin's `htmlHead()` method, at which point they may choose to include fonts.
 
 This is less than ideal, but plugins by nature may want to modify lots of things. It is better to have calls to listeners all over the place than to have actual plugin code there.
