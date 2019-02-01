@@ -19,7 +19,7 @@ We use poedit to build the catalog of Romanian translations. So far these are th
 
 * Install the `gettext` package for your OS or distribution.
 * Activate the `gettext` extension in PHP.
-* Choose the preferred locale in `dex.conf`. Note that the names must match exactly. For instance, if your system has a `ro_RO` locale, but the `locale/` directory has a `ro_RO.utf8` subdirectory, localization won't work.
+* Choose the preferred locale in `phplib/Config.php`. Note that the names must match exactly. For instance, if your system has a `ro_RO` locale, but the `locale/` directory has a `ro_RO.utf8` subdirectory, localization won't work.
 
 ## Usage
 
