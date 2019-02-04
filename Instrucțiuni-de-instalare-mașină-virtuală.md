@@ -47,7 +47,7 @@ După ce te-ai logat în mașina virtuală, rulează comanda: `wget https://raw.
 
 ## 4. Deschide pagina
 
-În gazdă (în afara mașinii virtuale), deschide un browser și accesează dexonline la http://192.168.33.10/dexonline/wwwbase/
+În gazdă (în afara mașinii virtuale), deschide un browser și accesează dexonline la http://192.168.33.10/dexonline/www/
 
 <a name="trouble"/>
 
