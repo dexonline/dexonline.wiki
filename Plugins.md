@@ -42,9 +42,9 @@ See the existing plugins for examples.
 
 * plugin classes are named `lib/plugins/CamelCase.php`;
 * plugin templates go in `templates/plugins/camelCase/*.tpl`;
-* plugin CSS goes in `wwwbase/css/plugins/camelCase/*.css`;
-* plugin JS goes in `wwwbase/js/plugins/camelCase/*.js`;
-* plugin fonts go in `wwwbase/fonts/plugins/camelCase/*.ttf`;
+* plugin CSS goes in `www/css/plugins/camelCase/*.css`;
+* plugin JS goes in `www/js/plugins/camelCase/*.js`;
+* plugin fonts go in `www/fonts/plugins/camelCase/*.ttf`;
 
 ### Optionally extend the plugin class
 
