@@ -77,12 +77,13 @@ cd dexonline
 tools/setup.sh
 ```
 
-Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va genera un fișier de configurare `phplib/Config.php` pe baza modelului `phplib/Config.php.sample`.
+Această comandă trebuie rulată doar prima oară cînd instalăm codul. Ea va genera un fișier de configurare `Config.php` pe baza modelului `Config.php.sample`.
 
-Două lucruri avem de modificat în `phplib/Config.php`:
+Două lucruri avem de modificat în `Config.php`:
 
 1. Punem `DATABASE = mysql://user:password@host/DBname`, dacă doriți alte valori decît cele implicite (root@localhost, fără parolă, baza de date dexonline).
-2. Verificăm că `DEVELOPMENT_MODE = true` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
+2. Modificăm `URL_HOST` și `URL_PREFIX` dacă este cazul. Concatenarea lor trebuie să indice URL-ul la care accesăm instalarea.
+3. Verificăm că `DEVELOPMENT_MODE = true` dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
 
 #### Migrarea bazei de date
 
@@ -99,7 +100,7 @@ Acest mic tool va verifica versiunea bazei de date și va aplica patch-urile nec
 
 ### Accesarea versiunii locale de Dexonline
 
-Dexonline trăiește la adresa [http://localhost/dexonline/wwwbase/](http://localhost/dexonline/wwwbase/) 
+Dexonline trăiește la adresa [http://localhost/dexonline/www/](http://localhost/dexonline/www/) 
 
 Succes!
 
