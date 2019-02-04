@@ -22,12 +22,12 @@ The core business of dexonline (searches and results) revolves around these tabl
 
 [![database schema][1]][2]
 
-[1]: https://github.com/dexonline/dexonline/blob/master/wwwbase/img/github/schema-v3-thumb.png
-[2]: https://raw.githubusercontent.com/dexonline/dexonline/master/wwwbase/img/github/schema-v3.png
+[1]: https://github.com/dexonline/dexonline/blob/master/www/img/github/schema-v3-thumb.png
+[2]: https://raw.githubusercontent.com/dexonline/dexonline/master/www/img/github/schema-v3.png
 
 ## Mapping tables
 
-Some tables link two other tables in a many-to-many relationship. These are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a table named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class [`Association.php`](https://github.com/dexonline/dexonline/blob/master/phplib/models/Association.php), which offers some magic methods.
+Some tables link two other tables in a many-to-many relationship. These are `EntryDefinition`, `EntryLexeme`, `LexemeSource`, `MeaningSource` and `TreeEntry`. Obviously, a table named `FooBar` will link two tables named `Foo` and `Bar`. The corresponding PHP classes extend the abstract class [`Association.php`](https://github.com/dexonline/dexonline/blob/master/lib/models/Association.php), which offers some magic methods.
 
 We use `EntryDefinition` to explain the common mechanism. Some tables can have additional fields, in which case they are also listed in the next section.
 
@@ -41,7 +41,7 @@ Column | Description
 
 ## Other tables
 
-The corresponding PHP classes are in the [phplib/models](https://github.com/dexonline/dexonline/tree/master/phplib/models) directory.
+The corresponding PHP classes are in the [lib/models](https://github.com/dexonline/dexonline/tree/master/lib/models) directory.
 
 * [[AccuracyProject|Database-schema:-the-AccuracyProject-table]]
 * [[AccuracyRecord|Database-schema:-the-AccuracyRecord-table]]
