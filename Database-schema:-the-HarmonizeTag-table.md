@@ -1,4 +1,4 @@
-This table stores rules for adding a tag to a lexeme when certain conditions apply. The corresponding interface is in `wwwbase/admin/harmonize.php` and `templates/admin/harmonize.tpl`.
+This table stores rules for adding a tag to a lexeme when certain conditions apply. The corresponding interface is in `www/admin/harmonize.php` and `templates/admin/harmonize.tpl`.
 
 Column | Description
 ------ | -----------
