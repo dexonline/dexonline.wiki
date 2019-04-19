@@ -79,3 +79,5 @@ To do the actual translation:
 * Translate any new strings.
 
 Please note that Apache (and possibly other HTTP servers) tend to cache the translated catalog. If you notice your newly added translations aren't being picked up, please restart Apache.
+
+Before commiting your changes, please diff `messages.po` and ensure you haven't deleted any existing translations. If something goes wrong, for example if the path to the Smarty extractor is incorrect, then poedit simply comments out messages it can no longer find in the source code.
