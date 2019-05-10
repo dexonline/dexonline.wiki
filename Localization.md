@@ -13,7 +13,7 @@ or, with argument support,
 Current status: %1 definitions, of which %2 learned last month.{/t}
 ```
 
-We use poedit to build the catalog of Romanian translations. So far these are the only languages we support.
+We use poedit to build the catalogs of other supported languages (Romanian, Spanish and Hungarian).
 
 ## Installation
 
