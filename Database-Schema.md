@@ -48,7 +48,6 @@ The corresponding PHP classes are in the [lib/models](https://github.com/dexonli
 * [[AccuracyRecord|Database-schema:-the-AccuracyRecord-table]]
 * [[AdsClick|Database-schema:-the-AdsClick-table]]
 * [[AdsLink|Database-schema:-the-AdsLink-table]]
-* [[Autocomplete|Database-schema:-the-Autocomplete-table]]
 * [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Cookie|Database-schema:-the-Cookie-table]]
 * [[Definition|Database-schema:-the-Definition-table]]
