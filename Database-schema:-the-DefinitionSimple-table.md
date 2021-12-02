@@ -1,11 +1,1 @@
-This table stores chunks of `Definition`s, broken up into individual meanings. Currently only used for the [Word Mill](https://dexonline.ro/moara) game.
-
-Any `Definition` belongs to a single `Source`.
-
-Column | Description
------- | -----------
-`id` | Unique numeric ID.
-`lexicon` | Word being defined.
-`definition` | Definition text.
-`millShown` | Number of times this `DefinitionSimple` was shown in a Word Mill game.
-`millGuessed` | Number of times this `DefinitionSimple` was guessed correctly in a Word Mill game.
+This table is currently unused and may be dropped in the future. It stores chunks of `Definition`s, broken up into individual meanings. We obtained the data from a third party around 2006. The data has since diverged from the `Definition` table as it is not synchronized. We used it for the [Word Mill](https://dexonline.ro/moara) game, until January 2021, when we switched to data from the [[Meaning|Database-schema:-the-Meaning-table]] table that we produced ourselves.
