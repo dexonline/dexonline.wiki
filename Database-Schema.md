@@ -82,6 +82,8 @@ The corresponding PHP classes are in the [lib/models](https://github.com/dexonli
 * [[Relation|Database-schema:-the-Relation-table]]
 * [[SimilarSource|Database-schema:-the-SimilarSource-table]]
 * [[Source|Database-schema:-the-Source-table]]
+* [[SourceAuthor|Database-schema:-the-SourceAuthor-table]]
+* [[SourceRole|Database-schema:-the-SourceRole-table]]
 * [[SourceType|Database-schema:-the-SourceType-table]]
 * [[Tag|Database-schema:-the-Tag-table]]
 * [[TraineeSource|Database-schema:-the-TraineeSource-table]]
