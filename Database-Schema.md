@@ -66,6 +66,7 @@ The corresponding PHP classes are in the [lib/models](https://github.com/dexonli
 * [[Loc|Database-schema:-the-Loc-table]]
 * [[Meaning|Database-schema:-the-Meaning-table]]
 * [[Mention|Database-schema:-the-Mention-table]]
+* [[MillData|Database-schema:-the-MillData-table]]
 * [[Model|Database-schema:-the-Model-table]]
 * [[ModelDescription|Database-schema:-the-ModelDescription-table]]
 * [[ModelType|Database-schema:-the-ModelType-table]]
