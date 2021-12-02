@@ -1,5 +1,1 @@
-This is essentially a cache of all distinct `Lexeme.formNoAccent` and `Lexeme.formUtf8General` fields. Because values in this table are already distinct, queries run considerably faster than if we queried `Lexeme` directly.
-
-Column | Description
------- | -----------
-`formNoAccent` <br> `formUtf8General` | Same as the corresponding `Lexeme` columns.
+For the record, we stopped using this table. Autocomplete data is now precalculated. Clients can download it once (per starting letter) and use it locally. This saves numerous trips to the server.
