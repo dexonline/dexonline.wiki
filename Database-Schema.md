@@ -43,6 +43,7 @@ Column | Description
 
 The corresponding PHP classes are in the [lib/models](https://github.com/dexonline/dexonline/tree/master/lib/models) directory.
 
+* [[Abbreviation|Database-schema:-the-Abbreviation-table]]
 * [[AccuracyProject|Database-schema:-the-AccuracyProject-table]]
 * [[AccuracyRecord|Database-schema:-the-AccuracyRecord-table]]
 * [[AdsClick|Database-schema:-the-AdsClick-table]]
