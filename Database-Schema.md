@@ -50,6 +50,7 @@ The corresponding PHP classes are in the [lib/models](https://github.com/dexonli
 * [[AdsLink|Database-schema:-the-AdsLink-table]]
 * [[ConstraintMap|Database-schema:-the-ConstraintMap-table]]
 * [[Cookie|Database-schema:-the-Cookie-table]]
+* CrawlerIgnoredUrl, CrawlerPhrase, CrawlerUrl: these tables store data for the Romanian literature crawler project, which is not under development at the moment.
 * [[Definition|Database-schema:-the-Definition-table]]
 * [[DefinitionSimple|Database-schema:-the-DefinitionSimple-table]]
 * [[DefinitionVersion|Database-schema:-the-DefinitionVersion-table]]
