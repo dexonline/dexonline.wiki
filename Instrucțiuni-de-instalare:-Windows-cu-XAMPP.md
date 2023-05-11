@@ -190,6 +190,7 @@ Modificăm URL_HOST și URL_PREFIX dacă este cazul. Concatenarea lor trebuie s�
 Verificăm că DEVELOPMENT_MODE = true dacă avem nevoie să testăm pagini ale moderatorului (acest flag va modifica pagina de login asftel încît să permită accesul cu orice permisiuni)
 
 Apoi va trebui sa mutam folderul cu codul sursa dexonline in C:\xampp\htdocs si dupa putem sa il accesam la adresa http://localhost/dexonline/www/
+sau http://127.0.0.1/dexonline/www/
 
 
 Succes!  sper ca v-a ajutat acest tutorial , daca intampinati probleme sau sugestii pentru Wiki puteti sa le comentati!
